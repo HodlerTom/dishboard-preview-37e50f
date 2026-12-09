@@ -6,7 +6,7 @@
 | <title> | Dishboard · Más clientes desde Google Maps | Dishboard · Tu Google Maps en piloto automático |
 | H1 | Más clientes desde Google Maps, sin dedicarle tiempo. | Tu Google Maps en piloto automático. |
 | Bajada hero | …para que más gente te encuentre y venga a comer. Vos no tocás nada: te enterás de todo por WhatsApp. | Respondemos tus reseñas, ponemos QRs en tus mesas y mantenemos tu carta y tus horarios al día. Te enterás de todo por WhatsApp. |
-| Título sección tabs | Nosotros hacemos el trabajo. Vos atendés tu local. | Lo que hacemos por tu local, cada semana. |
+| Título sección tabs | Nosotros te traemos clientes. Vos atendés tu local. | Queda así (definido por Matias, 9/12 12:59). |
 | Tab Respuestas, cierre | …te las consultamos antes por WhatsApp. Vos no escribís ninguna. | …te las consultamos antes por WhatsApp. (cortar la última frase) |
 | CTA final | Mirá cuántos clientes te estás perdiendo. | Mirá dónde aparecés hoy en Google Maps. |
 
