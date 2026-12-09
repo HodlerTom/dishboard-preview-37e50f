@@ -725,11 +725,11 @@ html:not(.js) .rp .chip.st{ background:var(--mint); color:#0B3D2C; box-shadow:no
     radial-gradient(60% 85% at 6% 112%, rgba(5,44,27,.62) 0%, rgba(5,44,27,.28) 45%, rgba(5,44,27,0) 78%),
     linear-gradient(162deg, #3AB277 0%, #23935A 26%, #17804B 50%, #106A3E 74%, #0C5833 100%); }
 .panel-green::after{ display:none; }
-:root{ --fine-grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n' x='0' y='0'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='table' tableValues='0 0 .9 .9'/></feComponentTransfer></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
-/* grano fino reutilizable: todos los fondos verdes llevan .fg */
+:root{ --fine-grain-2x:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='480' height='480'><filter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' seed='3' stitchTiles='stitch'/><feColorMatrix type='matrix' values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/><feComponentTransfer><feFuncR type='linear' slope='2.2' intercept='-0.6'/><feFuncG type='linear' slope='2.2' intercept='-0.6'/><feFuncB type='linear' slope='2.2' intercept='-0.6'/></feComponentTransfer></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); --fine-grain-1x:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' seed='3' stitchTiles='stitch'/><feColorMatrix type='matrix' values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/><feComponentTransfer><feFuncR type='linear' slope='2.2' intercept='-0.6'/><feFuncG type='linear' slope='2.2' intercept='-0.6'/><feFuncB type='linear' slope='2.2' intercept='-0.6'/></feComponentTransfer></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+/* grano fino reutilizable: todos los fondos verdes llevan .fg. Va DEBAJO del contenido y de los brillos (z-index:-1 dentro del .fg aislado) */
 .fg{ isolation:isolate; }
-.fg::before{ content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; background-image:var(--fine-grain); background-size:240px 240px; opacity:.17; mix-blend-mode:soft-light; }
-.panel-green.fg::before{ z-index:3; }
+.fg::before{ content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:-1; background-image:var(--fine-grain-2x); background-size:240px 240px; opacity:.40; mix-blend-mode:soft-light; }
+@media (max-resolution:1.49dppx){ .fg::before{ background-image:var(--fine-grain-1x); } }
 .panel-green .mo{ position:absolute; inset:0; width:100%; height:100%; z-index:1; }
 .panel-green .mo path{ fill:none; vector-effect:non-scaling-stroke; stroke-linecap:round; stroke-linejoin:round; }
 .panel-green .mo .faint path{ stroke:#fff; stroke-opacity:.11; stroke-width:1; }
@@ -847,7 +847,7 @@ html{ scroll-padding-top:84px; }
 /* F7 · animaciones del hero y del carrusel se pausan fuera de pantalla (ver qa-fixes.js) */
 .panel-green.is-off .sw, .panel-green.is-off .sw .mo, .logo-marquee.is-off .logo-marquee-track{ animation-play-state:paused; }
 /* F12 · el grano queda debajo del brillo de los pines: mismo look, el brillo animado no fuerza a recomponer la capa con soft-light (-20% de trabajo de composición en el hero) */
-.panel-green.fg::before{ z-index:2; } .panel-green .sw{ z-index:3; }
+.panel-green .sw{ z-index:3; }
 /* F13 · shimmer del esqueleto del teléfono compuesto (transform) en vez de animar background-position (repintaba en el hilo principal los primeros 2,6 s) */
 .sk{ overflow:hidden; background:#EEF1EE; }
 .sk::after{ content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(247,249,247,0) 0%, #F7F9F7 50%, rgba(247,249,247,0) 100%); transform:translateX(-100%); }
@@ -858,6 +858,69 @@ html{ scroll-padding-top:84px; }
 }
 @keyframes skshine{ to{ transform:translateX(100%); } }
 </style>
+<style id="v12-2015">
+/* ===== review independiente 20:15 ===== */
+/* 3: sin esquinas blancas arriba del CTA final (mismo patrón que el footer) */
+.sheet{ padding-bottom:48px; }
+.final{ margin-top:-48px; position:relative; z-index:3; }
+.footer{ z-index:4; }
+/* 4: EN/ES visible también en mobile */
+@media (max-width:480px){
+  .h-acts .lang{ display:inline-flex; height:36px; min-width:0; padding:0 7px; font-size:12.5px; }
+  .h-acts{ gap:4px; }
+}
+@media (max-width:400px){
+  .header .wrap{ gap:8px; }
+  .header .logo{ width:96px; }
+  .h-acts .lang{ padding:0 5px; }
+  .login{ padding:0 4px; font-size:13.5px; }
+  .h-acts .btn-sm{ padding:0 11px; font-size:13px; }
+}
+@media (max-width:374px){
+  .header .logo{ width:90px; }
+  .h-acts{ gap:2px; }
+  .h-acts .btn-sm{ padding:0 9px; font-size:12.5px; }
+}
+@media (max-width:359px){ .header .logo{ width:88px; } }
+/* 5: anillo de foco blanco sobre fondos verdes */
+.fg :focus-visible, .green-band :focus-visible, .final :focus-visible{ outline-color:#fff; }
+/* 9: botones apilados al 100 % en mobile */
+@media (max-width:599px){
+  .pcard .acts, .final .acts{ flex-direction:column; align-items:stretch; }
+  .pcard .acts .btn, .final .acts .btn{ width:100%; }
+}
+/* 10: foto del caso en tablet */
+@media (min-width:600px) and (max-width:1023px){
+  .cp-img{ aspect-ratio:4/3; }
+  .cp-img img{ object-position:50% 35%; }
+}
+/* 11: prensa con titular */
+.press a > div{ display:grid; gap:4px; }
+.press b{ font-size:15px; line-height:1.35; text-wrap:balance; }
+.press .arrow{ flex:none; color:var(--ink-2); }
+/* 12: "Somos dos hermanos," en una línea desde 1024 */
+.br-lg{ display:none; }
+@media (min-width:1024px){
+  .br-lg{ display:inline; }
+  .beliefs{ row-gap:48px; }
+  .beliefs > div:first-child{ display:contents; }
+  .beliefs .h2.xl{ grid-column:1 / -1; }
+  .beliefs .founders{ margin-top:0; grid-column:1; }
+  .beliefs .blist{ grid-column:2; }
+}
+/* 13: mismo ancho de texto en los tres pasos */
+@media (min-width:900px){ .step p{ max-width:31ch; } }
+/* 14: fade en la punta derecha de las tabs */
+@media (max-width:899px){
+  .tabs.is-scroll:not(.at-end){ -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent); mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent); }
+}
+/* 15: a 1024-1199 las notificaciones no tapan la pantalla del teléfono */
+@media (min-width:1024px) and (max-width:1199px){ .f-notif{ width:272px; right:1.5%; } .nt p{ font-size:13px; } }
+@media (min-width:1200px) and (max-width:1319px){ .f-notif{ width:290px; } }
+/* tarjeta de encuesta: misma composición, 93 % (zoom también escala top) */
+@media (min-width:1024px) and (max-width:1199px){ .f-survey{ width:292px; left:1.5%; zoom:.93; top:441px; } }
+@media (min-width:1100px) and (max-width:1199px){ .f-survey{ top:473px; } }
+</style>
 </head>
 <body>
 
@@ -865,10 +928,10 @@ html{ scroll-padding-top:84px; }
   <div class="wrap">
     <a href="https://www.mydishboard.com/en" aria-label="Dishboard, go to home"><img class="logo" src="../a/logoB-1F2422.svg" alt="Dishboard" width="137" height="26"></a>
     <nav class="nav" aria-label="Main">
-      <a href="#producto">Product</a>
-      <a href="#como-funciona">How it works</a>
-      <a href="#precio">Pricing</a>
-      <a href="#preguntas">FAQ</a>
+      <a href="#product">Product</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
     </nav>
     <div class="h-acts">
       <a class="lang" href="../" hreflang="es" lang="es" aria-label="Versión en español">ES</a>
@@ -887,7 +950,7 @@ html{ scroll-padding-top:84px; }
     <form class="search" action="https://www.mydishboard.com/diagnostico-maps" method="get" role="search">
       <label for="q" class="sr" style="position:absolute;left:-9999px">Your restaurant’s name</label>
       <input id="q" name="q" type="text" placeholder="Find your restaurant" autocomplete="off">
-      <button class="btn btn-dark" type="submit" aria-label="See my audit"><span class="hide-m">See my audit</span> <span class="arrow">→</span></button>
+      <button class="btn btn-dark" type="submit" aria-label="Get my free audit"><span class="hide-m">Get my free audit</span> <span class="arrow">→</span></button>
     </form>
     <p class="fine">Free, no account needed.</p>
 
@@ -915,7 +978,7 @@ html{ scroll-padding-top:84px; }
           <p>Your week on Google: 11 new reviews (7 the week before). Rating 4.7. Unanswered: 0.</p></div></div>
       </div>
 
-      <div class="device hero-dev" data-anim="report" role="img" aria-label="Maps Audit for a restaurant, on a phone">
+      <div class="device hero-dev" data-anim="report" role="img" aria-label="Google Maps audit for a restaurant, on a phone">
         <div class="dscr">
           <div class="vp">
             <img class="long" src="../a/report-long-en.webp" srcset="../a/report-long-en-440.webp 440w, ../a/report-long-en-540.webp 540w, ../a/report-long-en.webp 629w" sizes="(min-width:1100px) 383px, (min-width:768px) 318px, 280px" alt="" width="629" height="4642">
@@ -947,7 +1010,7 @@ html{ scroll-padding-top:84px; }
           <div class="stat"><p class="v"><span class="cnt" data-to="101" data-from-v="15">101</span></p><p class="k">Google reviews, up from 15</p></div>
           <div class="stat"><p class="v"><span class="cnt" data-to="4.9" data-from-v="4.5" data-dec="1">4.9</span></p><p class="k">Google rating, up from 4.5</p></div>
         </div>
-        <p class="case-note">These are this restaurant’s numbers, not a promise.</p>
+        <p class="case-note">Their results, not a promise.</p>
       </div>
       <figure class="case-side case-photo">
         <div class="cp-img"><img src="../a/carilo-mit-800.webp" srcset="../a/carilo-mit-800.webp 800w, ../a/carilo-mit-1600.webp 1600w" sizes="(min-width:1100px) 440px, (min-width:1024px) 370px, 92vw" alt="One of the owners of MIT Cariló holding her Dishboard QR code, next to Gianluca, at the restaurant’s bar" width="800" height="884" loading="lazy" decoding="async"></div>
@@ -964,7 +1027,7 @@ html{ scroll-padding-top:84px; }
 </section>
 
 <!-- PRODUCTO: TABS -->
-<section class="sec" id="producto" style="padding-top:0">
+<section class="sec" id="product" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head">
       <h2 class="h2 xl"><span class="soft">We bring in the customers.</span><br>You run your restaurant.</h2>
@@ -1018,7 +1081,7 @@ html{ scroll-padding-top:84px; }
 
     <div class="tpanel" role="tabpanel" id="t3" aria-labelledby="tb3" tabindex="0" hidden>
       <div class="copy">
-        <p class="eyebrow">Your Google profile</p>
+        <p class="eyebrow">Your Google Business Profile</p>
         <h3 class="h3">Your menu and hours, always up to date.</h3>
         <p class="body">Send us your menu on WhatsApp and we update it on Google. Before every holiday, we ask about your hours.</p>
         <ul class="pts"><li><svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#BFEBD2"/><path d="M5 9.2l2.6 2.6L13 6.4" fill="none" stroke="#0B3D2C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Your menu, matched on Google</span></li><li><svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#BFEBD2"/><path d="M5 9.2l2.6 2.6L13 6.4" fill="none" stroke="#0B3D2C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Holiday hours updated in time</span></li><li><svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#BFEBD2"/><path d="M5 9.2l2.6 2.6L13 6.4" fill="none" stroke="#0B3D2C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Google never shows you closed when you’re open</span></li></ul>
@@ -1062,12 +1125,12 @@ html{ scroll-padding-top:84px; }
 </section>
 
 <!-- CÓMO FUNCIONA -->
-<section class="green-band fg" id="como-funciona">
+<section class="green-band fg" id="how-it-works">
   <div class="wrap"><div class="sec">
     <h2 class="h2 xl">Start in three steps.</h2>
     <p class="sub">Nothing to install.</p>
     <div class="steps">
-      <div class="step"><span class="num">01</span><h3>Get your audit</h3><p>Free. See where you show up on Google Maps in 4 directions, and who ranks above you.</p></div>
+      <div class="step"><span class="num">01</span><h3>Get your audit</h3><p>Free. See where you show up on Google Maps in 4&nbsp;directions, and who ranks above you.</p></div>
       <div class="step"><span class="num">02</span><h3>Connect your Google</h3><p>Sign in with your restaurant’s Google account and pick your place. We set up your dashboard.</p></div>
       <div class="step"><span class="num">03</span><h3>We get to work</h3><p>We set up the QR codes, reply to reviews and keep your profile up to date. You get the summaries.</p></div>
     </div>
@@ -1080,7 +1143,7 @@ html{ scroll-padding-top:84px; }
     <div class="wrap">
       <div class="beliefs">
         <div>
-          <h2 class="h2 xl">We’re two brothers, <span class="soft">not an agency.</span></h2>
+          <h2 class="h2 xl">We’re two brothers,<br class="br-lg"> <span class="soft">not an agency.</span></h2>
           <div class="founders">
             <figure class="fphoto"><img src="../a/founders.webp" srcset="../a/founders-480.webp 480w, ../a/founders.webp 960w" sizes="(min-width:900px) 460px, 92vw" alt="Matías and Tomás Goya with a Dishboard QR code" width="960" height="720" loading="lazy" decoding="async"></figure>
             <div class="fcap"><b>Matías and Tomás Goya</b><span>Founders · Centenario, Neuquén</span></div>
@@ -1090,29 +1153,28 @@ html{ scroll-padding-top:84px; }
           <div class="bitem"><h3>We don’t buy or make up reviews.</h3><p>Every review comes from someone who ate at your place. Bad ones stay on Google: we don’t delete or hide them.</p></div>
           <div class="bitem"><h3>We don’t promise the top spot.</h3><p>No one can. We show you where you stand and work on what we can move: reviews, replies and a complete profile.</p></div>
           <div class="bitem"><h3>Nothing new to learn.</h3><p>Sign in with your restaurant’s Google account, pick your place and we set up your dashboard. What matters reaches you on WhatsApp.</p></div>
-          <div class="bitem"><h3>One plan, no fine print.</h3><p>ARS 45,000 a month, everything included. Cancel with a message, anytime.</p></div>
         </div>
       </div>
       <div class="press">
-        <a href="https://www.mydishboard.com/prensa"><div><b>Diario Río Negro</b><br><span>Article · November 22, 2025</span></div><span class="arrow">↗</span></a>
-        <a href="https://www.mydishboard.com/prensa"><div><b>Diario Río Negro</b><br><span>Article · July 4, 2026</span></div><span class="arrow">↗</span></a>
+        <a href="https://www.mydishboard.com/prensa"><div><b>Diario Río Negro</b><span>Article · November 22, 2025</span></div><span class="arrow" aria-hidden="true">→</span></a>
+        <a href="https://www.mydishboard.com/prensa"><div><b>Diario Río Negro</b><span>Article · July 4, 2026</span></div><span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
 
   <!-- PRECIO -->
-  <section class="sec" id="precio" style="padding-top:0">
+  <section class="sec" id="pricing" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head"><h2 class="h2">One plan. <span class="soft">Everything included.</span></h2></div>
       <div class="price-wrap">
         <div class="pcard">
-          <p class="eyebrow plan">One plan</p>
+          <p class="eyebrow plan">Dishboard plan</p>
           <div class="amt"><b><small class="cur">ARS</small>45,000</b><span>per month</span></div>
           <p class="trial">Your first 14 days are free.</p>
           <p class="pnote">No commitment. Cancel with a message, anytime.</p>
           <div class="acts">
-            <a class="btn btn-dark" href="https://www.mydishboard.com/">Try 14 days free</a>
-            <a class="btn btn-white" style="box-shadow:0 0 0 1px var(--line)" href="https://www.mydishboard.com/diagnostico-maps">First, see my audit</a>
+            <a class="btn btn-dark" href="https://www.mydishboard.com/">Try it free for 14 days</a>
+            <a class="btn btn-white" style="box-shadow:0 0 0 1px var(--line)" href="https://www.mydishboard.com/diagnostico-maps">Get my free audit first</a>
           </div>
         </div>
         <div class="incl">
@@ -1122,7 +1184,7 @@ html{ scroll-padding-top:84px; }
             <li><span class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 3.5h-9a4 4 0 0 0-4 4v5.5a4 4 0 0 0 4 4h4.6l3.9 3.3v-3.3h.5a4 4 0 0 0 4-4V7.5a4 4 0 0 0-4-4z"/><path d="M12.00 6.50 L13.04 8.76 L15.52 9.06 L13.69 10.75 L14.17 13.19 L12.00 11.98 L9.83 13.19 L10.31 10.75 L8.48 9.06 L10.96 8.76Z" fill="currentColor" stroke-width="1.3"/></svg></span><div><b>Replies to all your reviews</b><small>In your voice. We check the sensitive ones with you first.</small></div></li>
             <li><span class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><div><b>Menu and hours up to date on Google</b><small>Holiday hours included.</small></div></li>
             <li><span class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.2-4A8.5 8.5 0 1 1 8.4 19z"/><path d="M9.2 8.6c.2-.5.6-.5.9-.5.3 0 .5.4.7 1 .2.5.3.8 0 1.2l-.4.5c.5 1 1.4 1.9 2.5 2.5l.5-.4c.4-.3.7-.2 1.2 0 .6.2 1 .4 1 .7 0 .3 0 .7-.5.9-.6.3-1.4.5-2.4.1a7.4 7.4 0 0 1-3.9-3.9c-.4-1-.2-1.8.1-2.4z" fill="currentColor" stroke="none"/></svg></span><div><b>WhatsApp summaries and alerts</b><small>Every week, plus your month in one image for your team.</small></div></li>
-            <li><span class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><div><b>Maps Audit</b><small>Where you show up in 4 directions, compared with your competitors.</small></div></li>
+            <li><span class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><div><b>Google Maps audit</b><small>Where you show up in 4&nbsp;directions, compared with your competitors.</small></div></li>
           </ul>
         </div>
       </div>
@@ -1130,7 +1192,7 @@ html{ scroll-padding-top:84px; }
   </section>
 
   <!-- FAQ -->
-  <section class="sec" id="preguntas" style="padding-top:0">
+  <section class="sec" id="faq" style="padding-top:0">
     <div class="wrap faq">
       <h2 class="h2">Questions</h2>
       <div>
@@ -1150,7 +1212,7 @@ html{ scroll-padding-top:84px; }
     <h2 class="h2 xl">See how many customers you’re missing.</h2>
     <div class="acts">
       <a class="btn btn-white" href="https://www.mydishboard.com/diagnostico-maps">See my free audit</a>
-      <a class="btn btn-ghost" href="https://www.mydishboard.com/">Try 14 days free</a>
+      <a class="btn btn-ghost" href="https://www.mydishboard.com/">Try it free for 14 days</a>
     </div>
   </div>
 </section>
@@ -1168,7 +1230,7 @@ html{ scroll-padding-top:84px; }
       <div><h2 class="fh">Resources</h2><a href="https://www.mydishboard.com/guias">Guides</a><a href="https://www.mydishboard.com/guias/reglas-google-resenas-restaurantes">Google’s rules</a><a href="https://www.mydishboard.com/metodologia">Methodology</a><a href="https://www.mydishboard.com/prensa">Press</a></div>
       <div><h2 class="fh">Company</h2><a href="https://www.mydishboard.com/sobre-dishboard">About Dishboard</a><a href="https://www.mydishboard.com/contacto">Contact</a><a href="https://www.mydishboard.com/terms">Terms</a><a href="https://www.mydishboard.com/privacy">Privacy</a></div>
     </div>
-    <div class="f-bottom"><span>© 2026 Dishboard</span><nav class="f-lang" aria-label="Language"><a href="../" hreflang="es" lang="es">Español</a><a href="./" hreflang="en" aria-current="page">English</a></nav><span>Made in Centenario, Neuquén</span></div>
+    <div class="f-bottom"><span>© 2026 Dishboard</span><nav class="f-lang" aria-label="Language"><a href="../" hreflang="es" lang="es">Español</a><a href="./" hreflang="en" aria-current="page">English</a></nav></div>
   </div>
 </footer>
 
@@ -1246,6 +1308,12 @@ html{ scroll-padding-top:84px; }
 (function(){ if(!('IntersectionObserver' in window)) return;
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle('is-off',!e.isIntersecting); }); },{rootMargin:'100px 0px'});
   document.querySelectorAll('.panel-green, .logo-marquee').forEach(function(el){ io.observe(el); });
+})();
+
+(function(){
+  var t=document.querySelector('.tabs'); if(!t) return;
+  function upd(){ var over=t.scrollWidth>t.clientWidth+2; t.classList.toggle('is-scroll',over); t.classList.toggle('at-end',!over||t.scrollLeft+t.clientWidth>=t.scrollWidth-2); }
+  t.addEventListener('scroll',upd,{passive:true}); window.addEventListener('resize',upd); upd();
 })();
 </script>
 </body>

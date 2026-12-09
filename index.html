@@ -725,11 +725,11 @@ html:not(.js) .rp .chip.st{ background:var(--mint); color:#0B3D2C; box-shadow:no
     radial-gradient(60% 85% at 6% 112%, rgba(5,44,27,.62) 0%, rgba(5,44,27,.28) 45%, rgba(5,44,27,0) 78%),
     linear-gradient(162deg, #3AB277 0%, #23935A 26%, #17804B 50%, #106A3E 74%, #0C5833 100%); }
 .panel-green::after{ display:none; }
-:root{ --fine-grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n' x='0' y='0'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='table' tableValues='0 0 .9 .9'/></feComponentTransfer></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
-/* grano fino reutilizable: todos los fondos verdes llevan .fg */
+:root{ --fine-grain-2x:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='480' height='480'><filter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' seed='3' stitchTiles='stitch'/><feColorMatrix type='matrix' values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/><feComponentTransfer><feFuncR type='linear' slope='2.2' intercept='-0.6'/><feFuncG type='linear' slope='2.2' intercept='-0.6'/><feFuncB type='linear' slope='2.2' intercept='-0.6'/></feComponentTransfer></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); --fine-grain-1x:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' seed='3' stitchTiles='stitch'/><feColorMatrix type='matrix' values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/><feComponentTransfer><feFuncR type='linear' slope='2.2' intercept='-0.6'/><feFuncG type='linear' slope='2.2' intercept='-0.6'/><feFuncB type='linear' slope='2.2' intercept='-0.6'/></feComponentTransfer></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+/* grano fino reutilizable: todos los fondos verdes llevan .fg. Va DEBAJO del contenido y de los brillos (z-index:-1 dentro del .fg aislado) */
 .fg{ isolation:isolate; }
-.fg::before{ content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; background-image:var(--fine-grain); background-size:240px 240px; opacity:.17; mix-blend-mode:soft-light; }
-.panel-green.fg::before{ z-index:3; }
+.fg::before{ content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:-1; background-image:var(--fine-grain-2x); background-size:240px 240px; opacity:.40; mix-blend-mode:soft-light; }
+@media (max-resolution:1.49dppx){ .fg::before{ background-image:var(--fine-grain-1x); } }
 .panel-green .mo{ position:absolute; inset:0; width:100%; height:100%; z-index:1; }
 .panel-green .mo path{ fill:none; vector-effect:non-scaling-stroke; stroke-linecap:round; stroke-linejoin:round; }
 .panel-green .mo .faint path{ stroke:#fff; stroke-opacity:.11; stroke-width:1; }
@@ -845,7 +845,7 @@ html{ scroll-padding-top:84px; }
 /* F7 · animaciones del hero y del carrusel se pausan fuera de pantalla (ver qa-fixes.js) */
 .panel-green.is-off .sw, .panel-green.is-off .sw .mo, .logo-marquee.is-off .logo-marquee-track{ animation-play-state:paused; }
 /* F12 · el grano queda debajo del brillo de los pines: mismo look, el brillo animado no fuerza a recomponer la capa con soft-light (-20% de trabajo de composición en el hero) */
-.panel-green.fg::before{ z-index:2; } .panel-green .sw{ z-index:3; }
+.panel-green .sw{ z-index:3; }
 /* F13 · shimmer del esqueleto del teléfono compuesto (transform) en vez de animar background-position (repintaba en el hilo principal los primeros 2,6 s) */
 .sk{ overflow:hidden; background:#EEF1EE; }
 .sk::after{ content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(247,249,247,0) 0%, #F7F9F7 50%, rgba(247,249,247,0) 100%); transform:translateX(-100%); }
@@ -855,6 +855,69 @@ html{ scroll-padding-top:84px; }
   .js .hero-dev.off .sk::after{ animation-play-state:paused; }
 }
 @keyframes skshine{ to{ transform:translateX(100%); } }
+</style>
+<style id="v12-2015">
+/* ===== review independiente 20:15 ===== */
+/* 3: sin esquinas blancas arriba del CTA final (mismo patrón que el footer) */
+.sheet{ padding-bottom:48px; }
+.final{ margin-top:-48px; position:relative; z-index:3; }
+.footer{ z-index:4; }
+/* 4: EN/ES visible también en mobile */
+@media (max-width:480px){
+  .h-acts .lang{ display:inline-flex; height:36px; min-width:0; padding:0 7px; font-size:12.5px; }
+  .h-acts{ gap:4px; }
+}
+@media (max-width:400px){
+  .header .wrap{ gap:8px; }
+  .header .logo{ width:96px; }
+  .h-acts .lang{ padding:0 5px; }
+  .login{ padding:0 4px; font-size:13.5px; }
+  .h-acts .btn-sm{ padding:0 11px; font-size:13px; }
+}
+@media (max-width:374px){
+  .header .logo{ width:90px; }
+  .h-acts{ gap:2px; }
+  .h-acts .btn-sm{ padding:0 9px; font-size:12.5px; }
+}
+@media (max-width:359px){ .header .logo{ width:88px; } }
+/* 5: anillo de foco blanco sobre fondos verdes */
+.fg :focus-visible, .green-band :focus-visible, .final :focus-visible{ outline-color:#fff; }
+/* 9: botones apilados al 100 % en mobile */
+@media (max-width:599px){
+  .pcard .acts, .final .acts{ flex-direction:column; align-items:stretch; }
+  .pcard .acts .btn, .final .acts .btn{ width:100%; }
+}
+/* 10: foto del caso en tablet */
+@media (min-width:600px) and (max-width:1023px){
+  .cp-img{ aspect-ratio:4/3; }
+  .cp-img img{ object-position:50% 35%; }
+}
+/* 11: prensa con titular */
+.press a > div{ display:grid; gap:4px; }
+.press b{ font-size:15px; line-height:1.35; text-wrap:balance; }
+.press .arrow{ flex:none; color:var(--ink-2); }
+/* 12: "Somos dos hermanos," en una línea desde 1024 */
+.br-lg{ display:none; }
+@media (min-width:1024px){
+  .br-lg{ display:inline; }
+  .beliefs{ row-gap:48px; }
+  .beliefs > div:first-child{ display:contents; }
+  .beliefs .h2.xl{ grid-column:1 / -1; }
+  .beliefs .founders{ margin-top:0; grid-column:1; }
+  .beliefs .blist{ grid-column:2; }
+}
+/* 13: mismo ancho de texto en los tres pasos */
+@media (min-width:900px){ .step p{ max-width:31ch; } }
+/* 14: fade en la punta derecha de las tabs */
+@media (max-width:899px){
+  .tabs.is-scroll:not(.at-end){ -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent); mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent); }
+}
+/* 15: a 1024-1199 las notificaciones no tapan la pantalla del teléfono */
+@media (min-width:1024px) and (max-width:1199px){ .f-notif{ width:272px; right:1.5%; } .nt p{ font-size:13px; } }
+@media (min-width:1200px) and (max-width:1319px){ .f-notif{ width:290px; } }
+/* tarjeta de encuesta: misma composición, 93 % (zoom también escala top) */
+@media (min-width:1024px) and (max-width:1199px){ .f-survey{ width:292px; left:1.5%; zoom:.93; top:441px; } }
+@media (min-width:1100px) and (max-width:1199px){ .f-survey{ top:473px; } }
 </style>
 </head>
 <body>
@@ -1033,7 +1096,7 @@ html{ scroll-padding-top:84px; }
         <p class="eyebrow">Cada semana</p>
         <h3 class="h3">Lo importante de la semana, en tu WhatsApp.</h3>
         <p class="body">Cada lunes te llega el resumen. Si entra una reseña mala, te avisamos en el momento.</p>
-        <ul class="pts"><li><svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#BFEBD2"/><path d="M5 9.2l2.6 2.6L13 6.4" fill="none" stroke="#0B3D2C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Reseñas nuevas contra la semana anterior</span></li><li><svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#BFEBD2"/><path d="M5 9.2l2.6 2.6L13 6.4" fill="none" stroke="#0B3D2C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tu nota en Google</span></li><li><svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#BFEBD2"/><path d="M5 9.2l2.6 2.6L13 6.4" fill="none" stroke="#0B3D2C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Cuántas faltan responder</span></li></ul>
+        <ul class="pts"><li><svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#BFEBD2"/><path d="M5 9.2l2.6 2.6L13 6.4" fill="none" stroke="#0B3D2C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Reseñas nuevas contra la semana anterior</span></li><li><svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#BFEBD2"/><path d="M5 9.2l2.6 2.6L13 6.4" fill="none" stroke="#0B3D2C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tu nota en Google</span></li><li><svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#BFEBD2"/><path d="M5 9.2l2.6 2.6L13 6.4" fill="none" stroke="#0B3D2C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Cuántas quedan sin responder</span></li></ul>
       </div>
       <div class="media">
         <div class="solo" data-anim="solo" role="img" aria-label="WhatsApp con el resumen semanal y el aviso de una reseña mala">
@@ -1065,7 +1128,7 @@ html{ scroll-padding-top:84px; }
     <h2 class="h2 xl">Arrancás en tres pasos.</h2>
     <p class="sub">Sin instalar nada.</p>
     <div class="steps">
-      <div class="step"><span class="num">01</span><h3>Pedís tu Diagnóstico</h3><p>Gratis. Ves dónde aparecés en Google Maps en 4 direcciones y quién te gana.</p></div>
+      <div class="step"><span class="num">01</span><h3>Pedís tu Diagnóstico</h3><p>Gratis. Ves dónde aparecés en Google Maps en 4&nbsp;direcciones y quién te gana.</p></div>
       <div class="step"><span class="num">02</span><h3>Conectás tu Google</h3><p>Entrás con la cuenta de Google de tu local y lo elegís. Te preparamos el panel.</p></div>
       <div class="step"><span class="num">03</span><h3>Nos ponemos a trabajar</h3><p>Ponemos los QRs, respondemos reseñas y mantenemos tu ficha al día. Vos recibís los resúmenes.</p></div>
     </div>
@@ -1078,7 +1141,7 @@ html{ scroll-padding-top:84px; }
     <div class="wrap">
       <div class="beliefs">
         <div>
-          <h2 class="h2 xl">Somos dos hermanos, <span class="soft">no una agencia.</span></h2>
+          <h2 class="h2 xl">Somos dos hermanos,<br class="br-lg"> <span class="soft">no una agencia.</span></h2>
           <div class="founders">
             <figure class="fphoto"><img src="a/founders.webp" srcset="a/founders-480.webp 480w, a/founders.webp 960w" sizes="(min-width:900px) 460px, 92vw" alt="Matías y Tomás Goya con un QR de Dishboard" width="960" height="720" loading="lazy" decoding="async"></figure>
             <div class="fcap"><b>Matías y Tomás Goya</b><span>Fundadores · Centenario, Neuquén</span></div>
@@ -1088,12 +1151,11 @@ html{ scroll-padding-top:84px; }
           <div class="bitem"><h3>No compramos ni inventamos reseñas.</h3><p>Cada reseña es de alguien que comió en tu local. Las malas siguen en Google: no las borramos ni las ocultamos.</p></div>
           <div class="bitem"><h3>No prometemos el primer puesto.</h3><p>Nadie puede. Te mostramos dónde estás y trabajamos lo que sí se puede: reseñas, respuestas y una ficha completa.</p></div>
           <div class="bitem"><h3>No tenés que aprender nada.</h3><p>Entrás con el Google de tu local, lo elegís y te armamos el panel. Lo importante te llega por WhatsApp.</p></div>
-          <div class="bitem"><h3>Un solo plan, sin letra chica.</h3><p>$45.000 por mes, todo incluido. Cancelás con un mensaje, cuando quieras.</p></div>
         </div>
       </div>
       <div class="press">
-        <a href="https://www.mydishboard.com/prensa"><div><b>Diario Río Negro</b><br><span>Nota · 22 de noviembre de 2025</span></div><span class="arrow">↗</span></a>
-        <a href="https://www.mydishboard.com/prensa"><div><b>Diario Río Negro</b><br><span>Nota · 4 de julio de 2026</span></div><span class="arrow">↗</span></a>
+        <a href="https://www.rionegro.com.ar/tecnologia/una-plataforma-nacida-en-una-hackathon-promete-cambiar-la-gestion-gastronomica/" target="_blank" rel="noopener"><div><b>Una plataforma nacida en una hackathon promete cambiar la gestión gastronómica</b><span>Diario Río Negro · 22 de noviembre de 2025</span></div><span class="arrow" aria-hidden="true">↗</span></a>
+        <a href="https://www.rionegro.com.ar/tecnologia/de-una-hackathon-a-la-cordillera-la-startup-neuquina-que-impulsa-restaurantes/" target="_blank" rel="noopener"><div><b>De una hackathon a la cordillera: la startup neuquina que impulsa restaurantes</b><span>Diario Río Negro · 4 de julio de 2026</span></div><span class="arrow" aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>
@@ -1104,13 +1166,13 @@ html{ scroll-padding-top:84px; }
       <div class="sec-head"><h2 class="h2">Un plan. <span class="soft">Todo incluido.</span></h2></div>
       <div class="price-wrap">
         <div class="pcard">
-          <p class="eyebrow plan">Un solo plan</p>
+          <p class="eyebrow plan">Plan Dishboard</p>
           <div class="amt"><b>$45.000</b><span>por mes</span></div>
           <p class="trial">Los primeros 14 días son gratis.</p>
           <p class="pnote">Sin permanencia. Cancelás con un mensaje, cuando quieras.</p>
           <div class="acts">
             <a class="btn btn-dark" href="https://www.mydishboard.com/">Probar 14 días gratis</a>
-            <a class="btn btn-white" style="box-shadow:0 0 0 1px var(--line)" href="https://www.mydishboard.com/diagnostico-maps">Antes, ver mi Diagnóstico</a>
+            <a class="btn btn-white" style="box-shadow:0 0 0 1px var(--line)" href="https://www.mydishboard.com/diagnostico-maps">Ver mi Diagnóstico primero</a>
           </div>
         </div>
         <div class="incl">
@@ -1120,7 +1182,7 @@ html{ scroll-padding-top:84px; }
             <li><span class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 3.5h-9a4 4 0 0 0-4 4v5.5a4 4 0 0 0 4 4h4.6l3.9 3.3v-3.3h.5a4 4 0 0 0 4-4V7.5a4 4 0 0 0-4-4z"/><path d="M12.00 6.50 L13.04 8.76 L15.52 9.06 L13.69 10.75 L14.17 13.19 L12.00 11.98 L9.83 13.19 L10.31 10.75 L8.48 9.06 L10.96 8.76Z" fill="currentColor" stroke-width="1.3"/></svg></span><div><b>Respuestas a todas tus reseñas</b><small>Con tu estilo. Las delicadas te las consultamos antes.</small></div></li>
             <li><span class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><div><b>Carta y horarios al día en Google</b><small>Incluye los horarios de feriados.</small></div></li>
             <li><span class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.2-4A8.5 8.5 0 1 1 8.4 19z"/><path d="M9.2 8.6c.2-.5.6-.5.9-.5.3 0 .5.4.7 1 .2.5.3.8 0 1.2l-.4.5c.5 1 1.4 1.9 2.5 2.5l.5-.4c.4-.3.7-.2 1.2 0 .6.2 1 .4 1 .7 0 .3 0 .7-.5.9-.6.3-1.4.5-2.4.1a7.4 7.4 0 0 1-3.9-3.9c-.4-1-.2-1.8.1-2.4z" fill="currentColor" stroke="none"/></svg></span><div><b>Resúmenes y avisos por WhatsApp</b><small>Cada semana, y el mes en una imagen para tu equipo.</small></div></li>
-            <li><span class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><div><b>Diagnóstico Maps</b><small>Dónde aparecés en 4 direcciones frente a tus competidores.</small></div></li>
+            <li><span class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><div><b>Diagnóstico Maps</b><small>Dónde aparecés en 4&nbsp;direcciones frente a tus competidores.</small></div></li>
           </ul>
         </div>
       </div>
@@ -1166,7 +1228,7 @@ html{ scroll-padding-top:84px; }
       <div><h2 class="fh">Recursos</h2><a href="https://www.mydishboard.com/guias">Guías</a><a href="https://www.mydishboard.com/guias/reglas-google-resenas-restaurantes">Reglas de Google</a><a href="https://www.mydishboard.com/metodologia">Metodología</a><a href="https://www.mydishboard.com/prensa">Prensa</a></div>
       <div><h2 class="fh">Empresa</h2><a href="https://www.mydishboard.com/sobre-dishboard">Sobre Dishboard</a><a href="https://www.mydishboard.com/contacto">Contacto</a><a href="https://www.mydishboard.com/terms">Términos</a><a href="https://www.mydishboard.com/privacy">Privacidad</a></div>
     </div>
-    <div class="f-bottom"><span>© 2026 Dishboard</span><nav class="f-lang" aria-label="Idioma"><a href="./" hreflang="es" aria-current="page">Español</a><a href="en/" hreflang="en" lang="en">English</a></nav><span>Hecho en Centenario, Neuquén</span></div>
+    <div class="f-bottom"><span>© 2026 Dishboard</span><nav class="f-lang" aria-label="Idioma"><a href="./" hreflang="es" aria-current="page">Español</a><a href="en/" hreflang="en" lang="en">English</a></nav></div>
   </div>
 </footer>
 
@@ -1244,6 +1306,12 @@ html{ scroll-padding-top:84px; }
 (function(){ if(!('IntersectionObserver' in window)) return;
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle('is-off',!e.isIntersecting); }); },{rootMargin:'100px 0px'});
   document.querySelectorAll('.panel-green, .logo-marquee').forEach(function(el){ io.observe(el); });
+})();
+
+(function(){
+  var t=document.querySelector('.tabs'); if(!t) return;
+  function upd(){ var over=t.scrollWidth>t.clientWidth+2; t.classList.toggle('is-scroll',over); t.classList.toggle('at-end',!over||t.scrollLeft+t.clientWidth>=t.scrollWidth-2); }
+  t.addEventListener('scroll',upd,{passive:true}); window.addEventListener('resize',upd); upd();
 })();
 </script>
 </body>
