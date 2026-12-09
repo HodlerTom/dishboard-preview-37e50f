@@ -713,6 +713,39 @@ html:not(.js) .rp .chip.st{ background:var(--mint); color:#0B3D2C; box-shadow:no
 .f-src span.ic{ width:30px; }
 @media (min-width:1024px){ .f-survey{ width:292px; } }
 
+
+/* --- fondo hero: propuesta --- */
+.panel-green{ isolation:isolate;
+  background:
+    radial-gradient(55% 75% at 84% -6%, rgba(190,244,212,.92) 0%, rgba(160,232,192,.55) 32%, rgba(120,214,162,.18) 62%, rgba(120,214,162,0) 80%),
+    radial-gradient(60% 85% at 6% 112%, rgba(5,44,27,.62) 0%, rgba(5,44,27,.28) 45%, rgba(5,44,27,0) 78%),
+    linear-gradient(162deg, #3AB277 0%, #23935A 26%, #17804B 50%, #106A3E 74%, #0C5833 100%); }
+.panel-green::after{ display:none; }
+:root{ --fine-grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n' x='0' y='0'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='table' tableValues='0 0 .9 .9'/></feComponentTransfer></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+/* grano fino reutilizable: todos los fondos verdes llevan .fg */
+.fg{ isolation:isolate; }
+.fg::before{ content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; background-image:var(--fine-grain); background-size:240px 240px; opacity:.17; mix-blend-mode:soft-light; }
+.panel-green.fg::before{ z-index:3; }
+.panel-green .mo{ position:absolute; inset:0; width:100%; height:100%; z-index:1; }
+.panel-green .mo path{ fill:none; vector-effect:non-scaling-stroke; stroke-linecap:round; stroke-linejoin:round; }
+.panel-green .mo .faint path{ stroke:#fff; stroke-opacity:.11; stroke-width:1; }
+
+.panel-green .sw{ position:absolute; inset:0; z-index:2; overflow:hidden; pointer-events:none;
+  -webkit-mask-image:linear-gradient(to top, transparent 0%, #000 45%, #000 55%, transparent 100%); mask-image:linear-gradient(to top, transparent 0%, #000 45%, #000 55%, transparent 100%);
+  -webkit-mask-size:100% 38%; mask-size:100% 38%; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; -webkit-mask-position:0 0; mask-position:0 0;
+  transform:translateY(100%); will-change:transform; }
+.panel-green .sw .mo{ transform:translateY(-100%); will-change:transform; }
+.panel-green .sw path{ stroke:#F2FFF7; stroke-opacity:.9; stroke-width:1.5; }
+.panel-green .sw .glow path{ stroke-opacity:.22; stroke-width:7; }
+@media (prefers-reduced-motion:no-preference){
+  .panel-green .sw{ animation:swUp 7.5s cubic-bezier(.45,.05,.35,1) infinite; }
+  .panel-green .sw .mo{ animation:swDown 7.5s cubic-bezier(.45,.05,.35,1) infinite; }
+}
+@keyframes swUp{ 0%{ transform:translateY(100%); opacity:0 } 8%{ opacity:1 } 62%{ opacity:1 } 70%,100%{ transform:translateY(-38%); opacity:0 } }
+@keyframes swDown{ 0%{ transform:translateY(-100%) } 70%,100%{ transform:translateY(38%) } }
+@media (prefers-reduced-motion:reduce){ .panel-green .sw{ display:none; } }
+.pcard .plan::before{ display:none; }
+@media (min-width:900px){ .pcard{ justify-content:center; } .pcard .acts{ margin-top:32px; padding-top:0; } }
 </style>
 </head>
 <body>
@@ -744,7 +777,7 @@ html:not(.js) .rp .chip.st{ background:var(--mint); color:#0B3D2C; box-shadow:no
     <p class="fine">Gratis y sin crear una cuenta. Para restaurantes, bares y cafés.</p>
 
     <div class="stage">
-      <div class="panel-green" aria-hidden="true"></div>
+      <div class="panel-green fg" aria-hidden="true"><svg class="mo" viewBox="0 0 1400 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g class="faint"><path d="M700.0 837.5L839.5 637.1A170.0 170.0 0 1 0 560.5 637.1Z"/><path d="M700.0 1038.8L933.9 702.9A285.0 285.0 0 1 0 466.1 702.9Z"/><path d="M700.0 1240.0L1028.3 768.6A400.0 400.0 0 1 0 371.7 768.6Z"/><path d="M700.0 1441.2L1122.6 834.3A515.0 515.0 0 1 0 277.4 834.3Z"/><path d="M700.0 1642.5L1217.0 900.0A630.0 630.0 0 1 0 183.0 900.0Z"/></g></svg><div class="sw"><svg class="mo" viewBox="0 0 1400 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g class="glow"><path d="M700.0 837.5L839.5 637.1A170.0 170.0 0 1 0 560.5 637.1Z"/><path d="M700.0 1038.8L933.9 702.9A285.0 285.0 0 1 0 466.1 702.9Z"/><path d="M700.0 1240.0L1028.3 768.6A400.0 400.0 0 1 0 371.7 768.6Z"/><path d="M700.0 1441.2L1122.6 834.3A515.0 515.0 0 1 0 277.4 834.3Z"/><path d="M700.0 1642.5L1217.0 900.0A630.0 630.0 0 1 0 183.0 900.0Z"/></g><g><path d="M700.0 837.5L839.5 637.1A170.0 170.0 0 1 0 560.5 637.1Z"/><path d="M700.0 1038.8L933.9 702.9A285.0 285.0 0 1 0 466.1 702.9Z"/><path d="M700.0 1240.0L1028.3 768.6A400.0 400.0 0 1 0 371.7 768.6Z"/><path d="M700.0 1441.2L1122.6 834.3A515.0 515.0 0 1 0 277.4 834.3Z"/><path d="M700.0 1642.5L1217.0 900.0A630.0 630.0 0 1 0 183.0 900.0Z"/></g></svg></div></div>
 
       <div class="discs" aria-hidden="true">
         <img class="disc disc-nfc" src="a/disc-nfc.webp" srcset="a/disc-nfc-180.webp 180w, a/disc-nfc.webp 360w" sizes="(min-width:1024px) 146px, (min-width:600px) 120px, 84px" alt="" width="360" height="360" decoding="async" fetchpriority="low">
@@ -791,7 +824,7 @@ html:not(.js) .rp .chip.st{ background:var(--mint); color:#0B3D2C; box-shadow:no
       <h2 class="h2">Una parrilla de Cariló, <span class="soft">con Dishboard.</span></h2>
     </div>
     <div class="case">
-      <div class="case-main">
+      <div class="case-main fg">
         <p class="eyebrow">Caso real · Cariló, Buenos Aires</p>
         <h3>Duplicó sus cubiertos.</h3>
         <div class="stats" data-anim="count">
@@ -859,7 +892,7 @@ html:not(.js) .rp .chip.st{ background:var(--mint); color:#0B3D2C; box-shadow:no
             <p class="rp-text">Muy rica la provoleta. Tardaron bastante con los platos principales.</p>
           </div>
           <div class="rp-generic"><span class="rp-k">Respuesta genérica</span><p>Gracias por tu comentario. Tendremos en cuenta tu opinión para seguir mejorando.</p></div>
-          <div class="rp-ours">
+          <div class="rp-ours fg">
             <div class="rp-k2"><span><b>El Aromo Parrilla</b> · Respuesta del dueño</span><span class="chip st"><span class="st-a">Escribiendo…</span><span class="st-b">✓ Publicada</span></span></div>
             <p class="typed"><span class="w">Gracias, </span><span class="w">Julián. </span><span class="w">Qué </span><span class="w">bueno </span><span class="w">que </span><span class="w">te </span><span class="w">gustó </span><span class="w">la </span><span class="w">provoleta. </span><span class="w">Tenés </span><span class="w">razón </span><span class="w">con </span><span class="w">la </span><span class="w">demora: </span><span class="w">ese </span><span class="w">sábado </span><span class="w">nos </span><span class="w">faltó </span><span class="w">una </span><span class="w">persona </span><span class="w">en </span><span class="w">cocina. </span><span class="w">La </span><span class="w">próxima </span><span class="w">te </span><span class="w">esperamos </span><span class="w">con </span><span class="w">todo </span><span class="w">a </span><span class="w">tiempo. </span></p>
           </div>
@@ -913,7 +946,7 @@ html:not(.js) .rp .chip.st{ background:var(--mint); color:#0B3D2C; box-shadow:no
 </section>
 
 <!-- CÓMO FUNCIONA -->
-<section class="green-band" id="como-funciona">
+<section class="green-band fg" id="como-funciona">
   <div class="wrap"><div class="sec">
     <h2 class="h2 xl">Arrancás en tres pasos.</h2>
     <p class="sub">Sin instalar nada.</p>
@@ -957,7 +990,7 @@ html:not(.js) .rp .chip.st{ background:var(--mint); color:#0B3D2C; box-shadow:no
       <div class="sec-head"><h2 class="h2">Un plan. <span class="soft">Todo incluido.</span></h2></div>
       <div class="price-wrap">
         <div class="pcard">
-          <p class="eyebrow">Dishboard</p>
+          <p class="eyebrow plan">Un solo plan</p>
           <div class="amt"><b>$45.000</b><span>por mes</span></div>
           <p class="trial">Los primeros 14 días son gratis.</p>
           <p class="pnote">Sin permanencia. Cancelás con un mensaje, cuando quieras.</p>
@@ -996,7 +1029,7 @@ html:not(.js) .rp .chip.st{ background:var(--mint); color:#0B3D2C; box-shadow:no
 </div>
 
 <!-- CTA FINAL -->
-<section class="final">
+<section class="final fg">
   <div class="wrap">
     <h2 class="h2 xl">Mirá cuántos clientes te estás perdiendo.</h2>
     <div class="acts">
