@@ -945,12 +945,26 @@ html{ scroll-padding-top:84px; }
 .f-lang{ gap:14px; font-size:13px; }
 @media (min-width:960px){ .header .wrap{ position:relative; } .header .nav{ position:absolute; left:50%; transform:translateX(-50%); } }
 </style>
+<style id="v12-2332">
+/* wordmark = el del Diagnóstico Maps: Geist 680, tracking -0.8px a 22px, gap 8px, ícono centrado con la línea */
+.logo, .header .logo{ display:inline-flex; align-items:center; gap:.394em; width:auto; height:auto; font-size:22px; line-height:1; font-weight:680; letter-spacing:-.0364em; color:var(--ink); white-space:nowrap; font-family:'Geist','Geist Fallback',system-ui,sans-serif; }
+.header .wrap > a:first-child{ display:flex; align-items:center; }
+.logo img{ display:block; height:.855em; width:auto; flex:none; }
+.logo span{ display:block; transform:translateY(-.02em); }
+/* botón secundario del CTA final: verde sólido, sin grano a través (Matias 23:34) */
+.final .btn-ghost{ background:#0F5C38; box-shadow:inset 0 0 0 1px rgba(255,255,255,.28); }
+.final .btn-ghost:hover{ background:#0B4A2F; }
+@media (max-width:480px){ .header .logo{ width:auto; font-size:18.6px; } }
+@media (max-width:400px){ .header .logo{ width:auto; font-size:17.4px; } }
+@media (max-width:374px){ .header .logo{ width:auto; font-size:16.2px; } }
+@media (max-width:359px){ .header .logo{ width:auto; font-size:15.6px; } }
+</style>
 </head>
 <body>
 
 <header class="header">
   <div class="wrap">
-    <a href="https://www.mydishboard.com/" aria-label="Dishboard, ir al inicio"><img class="logo" src="a/logoB-1F2422.svg" alt="Dishboard" width="137" height="26"></a>
+    <a href="https://www.mydishboard.com/" aria-label="Dishboard, ir al inicio"><span class="logo"><img src="a/logoI-1F2422.svg" alt="" width="34" height="26"><span>dishboard</span></span></a>
     <nav class="nav" aria-label="Principal">
       <a href="#producto">Producto</a>
       <a href="#como-funciona">Cómo funciona</a>
@@ -1244,7 +1258,7 @@ html{ scroll-padding-top:84px; }
 <footer class="footer">
   <div class="wrap">
     <div class="f-top">
-      <img class="logo" src="a/logoB-1F2422.svg" alt="Dishboard" width="137" height="26">
+      <span class="logo"><img src="a/logoI-1F2422.svg" alt="" width="34" height="26"><span>dishboard</span></span>
       <a class="btn btn-dark btn-sm" href="https://www.mydishboard.com/diagnostico-maps">Diagnóstico gratis</a>
     </div>
     <div class="f-cols">
