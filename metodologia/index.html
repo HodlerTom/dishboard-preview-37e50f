@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<script>
+(function(){try{
+  var ua=navigator.userAgent||'';
+  if(navigator.webdriver||/bot|crawl|spider|slurp|facebookexternalhit|whatsapp|telegram|discord|lighthouse|headless|inspectiontool/i.test(ua)) return;
+  var here='es', alt='../en/metodologia/';
+  var want=null; try{ want=localStorage.getItem('db-lang'); }catch(e){}
+  if(want!=='es'&&want!=='en'){
+    var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];
+    var first=String(ls[0]||'').toLowerCase(); if(!first) return;
+    want=first.indexOf('es')===0?'es':'en';
+  }
+  if(want===here) return;
+  document.documentElement.style.visibility='hidden';
+  location.replace(new URL(alt,location.href).pathname+location.hash);
+}catch(e){ document.documentElement.style.visibility=''; }})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metodología: cómo medimos escaneos, reseñas y resultados · Dishboard</title>
+<meta name="description" content="Definiciones, fuentes, fórmulas y límites para leer los escaneos, reseñas, notas y casos que publica Dishboard.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dishboard">
+<meta property="og:title" content="Metodología: cómo medimos escaneos, reseñas y resultados · Dishboard">
+<meta property="og:description" content="Definiciones, fuentes, fórmulas y límites para leer los escaneos, reseñas, notas y casos que publica Dishboard.">
+<meta property="og:url" content="https://hodlertom.github.io/dishboard-preview-37e50f/metodologia/">
+<meta property="og:image" content="https://hodlertom.github.io/dishboard-preview-37e50f/og/og-landing-v2.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="canonical" href="https://hodlertom.github.io/dishboard-preview-37e50f/metodologia/">
+<link rel="alternate" hreflang="es" href="https://hodlertom.github.io/dishboard-preview-37e50f/metodologia/">
+<link rel="alternate" hreflang="en" href="https://hodlertom.github.io/dishboard-preview-37e50f/en/metodologia/">
+<link rel="alternate" hreflang="x-default" href="https://hodlertom.github.io/dishboard-preview-37e50f/metodologia/">
+<link rel="icon" type="image/png" href="../a/favicon.png">
+<link rel="preload" href="../a/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../a/home.css?v=6">
+<link rel="stylesheet" href="../a/sub.css?v=6">
+</head>
+<body><header class="header">
+  <div class="wrap">
+    <a href="../" aria-label="Dishboard, ir al inicio"><span class="logo"><img src="../a/logoI-1F2422.svg" alt="" width="34" height="26"><span>dishboard</span></span></a>
+    <nav class="nav" aria-label="Principal"><a href="../#producto">Producto</a><a href="../#como-funciona">Cómo funciona</a><a href="../#precio">Precio</a><a href="../#preguntas">Preguntas</a></nav>
+    <div class="h-acts">
+      <a class="login" href="https://www.mydishboard.com/?showLogin=1">Ingresar</a>
+      <a class="btn btn-dark btn-sm" href="../diagnostico-maps/"><span>Diagnóstico<span class="xs-hide"> gratis</span></span></a>
+    </div>
+  </div>
+</header>
+<main>
+<section class="ph"><div class="wrap">
+<p class="eyebrow">Recursos</p>
+<h1 class="h1">Metodología de Dishboard: cómo contamos escaneos, reseñas y resultados</h1>
+<p class="lead">Qué contamos, de dónde sale cada número y qué no se puede concluir de cada uno.</p>
+</div></section>
+<div class="sheet"><div class="wrap">
+<div class="art">
+<article class="prose"><h2 id="resumen">Resumen de métricas</h2>
+<div class="tbl"><table><tr><th>Métrica</th><th>De dónde sale</th><th>Qué significa</th><th>Qué no significa</th></tr>
+<tr><td>Aperturas desde la mesa</td><td>Dishboard</td><td>Veces que se abrió el pedido de opinión de un local</td><td>Personas únicas</td></tr>
+<tr><td>Reseñas en Google</td><td>Perfil de Negocio de Google</td><td>Reseñas visibles en la ficha</td><td>Que cada una venga de un QR</td></tr>
+<tr><td>Nota</td><td>Google</td><td>Promedio visible de la ficha</td><td>Un resultado causado solo por Dishboard</td></tr>
+<tr><td>Cubiertos, ventas o reservas</td><td>El restaurante</td><td>Datos de sus propios sistemas</td><td>Un dato auditado por Dishboard</td></tr>
+<tr><td>Cómo nos conociste</td><td>Lo que responde el cliente</td><td>Lo que la persona dijo</td><td>Una medición de atribución</td></tr></table></div>
+<p>Separamos las fuentes porque una misma implementación junta datos de Dishboard, de Google y del restaurante.</p>
+<h2 id="principios">Principios</h2>
+<h3>Mostramos el período</h3><p>Todo resultado dice de qué fechas es: mes o temporada, período anterior y posterior, corte inicial y final.</p>
+<h3>Mostramos los valores de partida</h3><p>Un “4x” llama la atención, pero importa desde dónde se arranca. Siempre que se puede, mostramos el valor anterior, el posterior, la fórmula y el período.</p>
+<h3>Atribución no es causalidad</h3><p>Dishboard ayuda a que una experiencia llegue a Google. También influyen el equipo, la calidad de la experiencia, la temporada, otros canales y la propia ficha del local.</p>
+<h2 id="aperturas">Aperturas desde la mesa</h2>
+<p>Contamos una apertura cada vez que un cliente abre desde la mesa el pedido de opinión de un local. En algunas pantallas la llamamos “escaneo”.</p>
+<h3>Controles contra repeticiones</h3>
+<ul><li>un identificador por apertura;</li><li>una validación antes de aceptar la calificación;</li><li>una espera de una hora por local en el mismo navegador;</li><li>el identificador se borra al terminar.</li></ul>
+<p>Estos controles reducen repeticiones, pero no convierten la métrica en personas únicas: alguien puede usar otro teléfono, varias personas pueden compartir uno y una apertura puede no completarse. Por eso hablamos de aperturas o escaneos, no de clientes.</p>
+<h2 id="resenas">Reseñas de Google</h2>
+<p>Google no dice qué persona abrió el QR y después publicó una reseña. Por eso no atribuimos cada reseña a un escaneo. Cuando hablamos de “reseñas durante la implementación”, son las que aparecieron mientras el local trabajaba con Dishboard.</p>
+<h2 id="nota">Nota del restaurante</h2>
+<p>La nota es el promedio que muestra Google. La contamos así: “la nota pasó de X a Y en el período”. Google controla el cálculo y cuándo se actualiza.</p>
+<h2 id="multiplicadores">Multiplicadores</h2>
+<p>Un crecimiento de “x veces” se calcula así: promedio mensual posterior ÷ promedio mensual anterior. Por ejemplo, de 4 reseñas por mes a 16 reseñas por mes es 4×. El valor de partida siempre va al lado del “x”, porque un punto de partida bajo da multiplicadores altos.</p>
+<h2 id="datos-restaurante">Datos que informa el restaurante</h2>
+<p>Cubiertos, ventas y reservas no salen de Dishboard. Cuando un local los comparte, decimos que son del local y de qué período.</p>
+<h2 id="caso">El caso que usamos de referencia</h2>
+<p>Publicamos el caso de <a href="../casos/mit-google-maps/">MIT Cariló</a>, una parrilla de la costa atlántica, con qué se midió, de dónde sale cada dato y en qué período.</p>
+<div class="tbl"><table><tr><th>Métrica</th><th>Valor</th><th>Fuente</th><th>Período</th></tr>
+<tr><td>Reseñas totales</td><td>15 → 101</td><td>Perfil de Negocio de Google</td><td>Toda la implementación</td></tr>
+<tr><td>Aperturas desde la mesa</td><td>143</td><td>Dishboard</td><td>1 al 28 de febrero de 2026</td></tr>
+<tr><td>Reseñas publicadas</td><td>43</td><td>Google</td><td>Febrero de 2026</td></tr>
+<tr><td>Nota</td><td>4,5 → 4,9</td><td>Google</td><td>Febrero de 2026</td></tr>
+<tr><td>Reseñas por mes</td><td>8,7×</td><td>Cálculo de Dishboard</td><td>Promedio posterior ÷ anterior</td></tr>
+<tr><td>Cubiertos</td><td>2×</td><td>Balance del restaurante</td><td>1ª quincena de febrero contra la misma quincena del año anterior</td></tr>
+<tr><td>Cómo los conocieron</td><td>Google Maps 50%, recomendación 26%, Instagram 24%</td><td>Lo que respondieron los clientes</td><td>Febrero de 2026</td></tr></table></div>
+<p>El paso de 15 a 101 reseñas es el total de la ficha durante toda la implementación. Las 143 aperturas son solo de febrero: no conviene cruzar los dos números.</p>
+<h2 id="no-prometemos">Qué no prometemos</h2>
+<ul><li>el primer puesto en Google Maps;</li><li>una cantidad fija de reseñas;</li><li>una nota determinada;</li><li>reservas o ventas garantizadas;</li><li>que cada apertura termine en una reseña.</li></ul>
+<h2 id="como-publicamos">Cómo publicamos una cifra</h2>
+<p>Antes de publicar un número revisamos de dónde sale (Dishboard, Google o el local), de qué fechas es, qué se contó exactamente y si el local nos dio permiso para contarlo. Si falta algo, no se publica.</p><h2 id="preguntas">Preguntas frecuentes</h2><div class="faq"><details><summary>Un escaneo es una persona?</summary><div class="fa"><p>No necesariamente. Reducimos las repeticiones en el mismo navegador, pero una persona puede usar otro teléfono y varias pueden compartir uno. Por eso hablamos de aperturas o escaneos, no de clientes.</p></div></details><details><summary>Se puede saber qué reseña vino de qué escaneo?</summary><div class="fa"><p>No. Google no da esa relación. Lo leemos por períodos y por cambios en el total.</p></div></details><details><summary>Qué quiere decir “reseñas durante la implementación”?</summary><div class="fa"><p>Que aparecieron mientras el local trabajaba con Dishboard, junto con el trabajo del equipo, la temporada y otros canales.</p></div></details><details><summary>Cómo calculan un “x veces”?</summary><div class="fa"><p>Promedio mensual posterior dividido por el promedio mensual anterior, siempre con los valores de partida y el período al lado.</p></div></details></div></article>
+<aside class="toc" aria-label="En esta página"><p class="k">En esta página</p><a href="#resumen">Resumen de métricas</a><a href="#principios">Principios</a><a href="#aperturas">Aperturas desde la mesa</a><a href="#resenas">Reseñas de Google</a><a href="#nota">Nota del restaurante</a><a href="#multiplicadores">Multiplicadores</a><a href="#datos-restaurante">Datos que informa el restaurante</a><a href="#caso">El caso que usamos de referencia</a><a href="#no-prometemos">Qué no prometemos</a><a href="#como-publicamos">Cómo publicamos una cifra</a><a href="#preguntas">Preguntas frecuentes</a></aside>
+</div>
+</div></div>
+<section class="final fg">
+  <div class="wrap">
+    <h2 class="h2 xl">Mirá cuántos clientes te estás perdiendo.</h2>
+    <div class="acts">
+      <a class="btn btn-white" href="../diagnostico-maps/">Ver mi Diagnóstico gratis</a>
+      <a class="btn btn-ghost" href="https://www.mydishboard.com/">Probar 14 días gratis</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="f-top">
+      <span class="logo"><img src="../a/logoI-1F2422.svg" alt="" width="34" height="26"><span>dishboard</span></span>
+      <a class="btn btn-dark btn-sm" href="../diagnostico-maps/">Diagnóstico gratis</a>
+    </div>
+    <div class="f-cols">
+      <div><h2 class="fh">Dishboard</h2><p style="color:var(--ink-2);max-width:22em">Fundado por Matías y Tomás Goya, de Centenario, Neuquén.</p><a href="mailto:info@mydishboard.com" style="margin-top:8px">info@mydishboard.com</a></div>
+      <div><h2 class="fh">Producto</h2><a href="../diagnostico-maps/">Diagnóstico Maps</a><a href="../gestion-resenas-restaurantes/">Gestión de reseñas</a><a href="../qr-resenas-google-restaurantes/">QR de reseñas</a><a href="../responder-resenas-google-restaurantes/">Responder reseñas</a><a href="../precios/">Precios</a></div>
+      <div><h2 class="fh">Recursos</h2><a href="../guias/">Guías</a><a href="../guias/reglas-google-resenas-restaurantes/">Reglas de Google</a><a href="../metodologia/">Metodología</a><a href="../prensa/">Prensa</a></div>
+      <div><h2 class="fh">Empresa</h2><a href="../sobre-dishboard/">Sobre Dishboard</a><a href="../contacto/">Contacto</a><a href="../terms/">Términos</a><a href="../privacy/">Privacidad</a></div>
+    </div>
+    <div class="f-bottom"><span>© 2026 Dishboard</span><nav class="f-lang" aria-label="Idioma"><a href="./" hreflang="es" aria-current="page">Español</a><a href="../en/metodologia/" hreflang="en" lang="en">English</a></nav></div>
+  </div>
+</footer>
+<script>(function(){ document.querySelectorAll('.f-lang a[hreflang]').forEach(function(a){ a.addEventListener('click',function(){ try{ localStorage.setItem('db-lang',a.getAttribute('hreflang')); }catch(e){} }); }); })();</script>
+<script>(function(){var t=document.querySelector('.toc');if(!t||!('IntersectionObserver' in window))return;var as=[].slice.call(t.querySelectorAll('a'));var m={};as.forEach(function(a){m[a.getAttribute('href').slice(1)]=a;});var on=null;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(on)on.classList.remove('on');on=m[e.target.id];if(on)on.classList.add('on');}});},{rootMargin:'-80px 0px -70% 0px'});Object.keys(m).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});})();</script>
+</body>
+</html>
