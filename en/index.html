@@ -962,6 +962,21 @@ html{ scroll-padding-top:84px; }
 @media (max-width:359px){ .header .logo{ width:auto; font-size:15.6px; } }
 </style>
 <style id="v12-0100">@media (max-width:767px){ .case-main .stat:last-child{ border-bottom:0; padding-bottom:0; } }</style>
+<style id="v12-2335-prensa">
+@font-face{ font-family:'Newsreader Press'; font-style:normal; font-weight:480; font-display:swap; src:url(../a/newsreader-press.woff2) format('woff2'); }
+.press.pq{ margin-top:56px; display:grid; gap:0; border-top:1px solid var(--line); }
+.press.pq a{ display:grid; gap:12px; justify-content:stretch; align-items:start; padding:24px 0 26px; border-radius:0; background:none; box-shadow:none; border-bottom:1px solid var(--line); }
+.press.pq a:hover{ box-shadow:none; }
+.press.pq q{ display:block; quotes:"\201C" "\201D"; font-family:'Newsreader Press',Georgia,'Times New Roman',serif; font-weight:480; font-size:21px; line-height:1.28; letter-spacing:-.005em; color:var(--ink); text-wrap:balance; max-width:32ch; }
+.press.pq q::before{ content:open-quote; margin-left:-.42em; }
+.press.pq a:hover q{ text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px; text-decoration-color:var(--ink-3); }
+.press.pq .pq-tr{ display:block; margin-top:-4px; font-size:14.5px; line-height:1.45; color:var(--ink-2); max-width:40ch; text-wrap:pretty; }
+.press.pq .pq-src{ display:inline-flex; gap:6px; align-items:center; font-size:13px; color:var(--ink-2); }
+.press.pq .pq-src .arrow{ color:var(--ink-3); transition:transform .15s; }
+.press.pq a:hover .arrow{ transform:translate(2px,-2px); color:var(--ink); }
+@media (min-width:900px){ .press.pq{ grid-template-columns:1fr 1fr; column-gap:56px; border-top:0; } .press.pq a{ border-top:1px solid var(--line); border-bottom:0; padding:28px 0 0; } .press.pq q{ font-size:24px; } }
+@media (max-width:899px){ .press.pq{ margin-top:0; border-top:0; } .press.pq q::before{ margin-left:0; } }
+</style>
 </head>
 <body>
 
@@ -1194,9 +1209,9 @@ html{ scroll-padding-top:84px; }
           <div class="bitem"><h3>You see the progress.</h3><p>Every month: how many reviews you gained and where your customers come from.</p></div>
         </div>
       </div>
-      <div class="press">
-        <a href="https://www.mydishboard.com/prensa"><div><b>Diario Río Negro</b><span>Article · November 22, 2025</span></div><span class="arrow" aria-hidden="true">→</span></a>
-        <a href="https://www.mydishboard.com/prensa"><div><b>Diario Río Negro</b><span>Article · July 4, 2026</span></div><span class="arrow" aria-hidden="true">→</span></a>
+      <div class="press pq" role="list" aria-label="Coverage in Diario Río Negro">
+        <a role="listitem" href="https://www.mydishboard.com/prensa"><q lang="es">De una hackathon a la cordillera: la startup neuquina que impulsa restaurantes</q><span class="pq-tr">From a hackathon to the Andes: the Neuquén startup boosting restaurants</span><span class="pq-src">Diario Río Negro · Jul 4, 2026 · in Spanish <span class="arrow" aria-hidden="true">→</span></span></a>
+        <a role="listitem" href="https://www.mydishboard.com/prensa"><q lang="es">Una plataforma nacida en una hackathon promete cambiar la gestión gastronómica</q><span class="pq-tr">A platform born at a hackathon promises to change how restaurants are run</span><span class="pq-src">Diario Río Negro · Nov 22, 2025 · in Spanish <span class="arrow" aria-hidden="true">→</span></span></a>
       </div>
     </div>
   </section>
