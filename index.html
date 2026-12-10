@@ -2,6 +2,22 @@
 <html lang="es-AR">
 <head>
 <meta charset="UTF-8">
+<script>
+(function(){try{
+  var ua=navigator.userAgent||'';
+  if(navigator.webdriver||/bot|crawl|spider|slurp|mediapartners|bingpreview|facebookexternalhit|facebot|embedly|quora link|pinterest|vkshare|w3c_validator|whatsapp|telegram|discord|skype|lighthouse|pagespeed|headless|inspectiontool|ahrefs|semrush|mj12|dotbot|yandex|baidu|duckduck|sogou|exabot|applebot|twitterbot|linkedin|slack|petal|bytespider|gptbot|chatgpt|oai-searchbot|claude|anthropic|perplexity|ccbot|cohere|amazonbot|preview/i.test(ua)) return;
+  var here=(document.documentElement.lang||'').toLowerCase().indexOf('es')===0?'es':'en';
+  var want=null; try{ want=localStorage.getItem('db-lang'); }catch(e){}
+  if(want!=='es'&&want!=='en'){
+    var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||navigator.userLanguage||''];
+    var first=String(ls[0]||'').toLowerCase(); if(!first) return;
+    want=first.indexOf('es')===0?'es':'en';
+  }
+  if(want===here) return;
+  document.documentElement.style.visibility='hidden';
+  location.replace(new URL(here==='es'?'en/':'../',location.href).pathname+location.search+location.hash);
+}catch(e){ document.documentElement.style.visibility=''; }})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dishboard · Tu Google Maps en piloto automático</title>
 <meta name="description" content="La gente elige dónde comer en Google Maps. Nos encargamos de que te elijan a vos.">
@@ -919,6 +935,16 @@ html{ scroll-padding-top:84px; }
 @media (min-width:1024px) and (max-width:1199px){ .f-survey{ width:292px; left:1.5%; zoom:.93; top:441px; } }
 @media (min-width:1100px) and (max-width:1199px){ .f-survey{ top:473px; } }
 </style>
+<style id="v12-2141">
+/* ===== 21:41 header sin EN/ES ===== */
+.h-acts{ gap:14px; }
+@media (max-width:480px){ .header .logo{ width:116px; } .h-acts{ gap:8px; } .login{ padding:0 4px; font-size:14px; } .h-acts .btn-sm{ padding:0 14px; font-size:13.5px; } }
+@media (max-width:400px){ .header .logo{ width:108px; } .h-acts{ gap:6px; } .login{ font-size:13.5px; } .h-acts .btn-sm{ padding:0 12px; font-size:13px; } }
+@media (max-width:374px){ .header .logo{ width:100px; } .h-acts{ gap:4px; } .h-acts .btn-sm{ padding:0 11px; } }
+@media (max-width:359px){ .header .logo{ width:96px; } }
+.f-lang{ gap:14px; font-size:13px; }
+@media (min-width:960px){ .header .wrap{ position:relative; } .header .nav{ position:absolute; left:50%; transform:translateX(-50%); } }
+</style>
 </head>
 <body>
 
@@ -932,7 +958,6 @@ html{ scroll-padding-top:84px; }
       <a href="#preguntas">Preguntas</a>
     </nav>
     <div class="h-acts">
-      <a class="lang" href="en/" hreflang="en" lang="en" aria-label="English version">EN</a>
       <a class="login" href="https://www.mydishboard.com/?showLogin=1">Ingresar</a>
       <a class="btn btn-dark btn-sm" href="https://www.mydishboard.com/diagnostico-maps"><span>Diagnóstico<span class="xs-hide"> gratis</span></span></a>
     </div>
@@ -1313,6 +1338,8 @@ html{ scroll-padding-top:84px; }
   function upd(){ var over=t.scrollWidth>t.clientWidth+2; t.classList.toggle('is-scroll',over); t.classList.toggle('at-end',!over||t.scrollLeft+t.clientWidth>=t.scrollWidth-2); }
   t.addEventListener('scroll',upd,{passive:true}); window.addEventListener('resize',upd); upd();
 })();
+
+(function(){ document.querySelectorAll('.f-lang a[hreflang]').forEach(function(a){ a.addEventListener('click',function(){ try{ localStorage.setItem('db-lang',a.getAttribute('hreflang')); }catch(e){} }); }); })();
 </script>
 </body>
 </html>
