@@ -953,9 +953,9 @@ html{ scroll-padding-top:84px; }
 .header .wrap > a:first-child{ display:flex; align-items:center; }
 .logo img{ display:block; height:.855em; width:auto; flex:none; }
 .logo span{ display:block; transform:translateY(-.02em); }
-/* botón secundario del CTA final: verde sólido, sin grano a través (Matias 23:34) */
-.final .btn-ghost{ background:#0F5C38; box-shadow:inset 0 0 0 1px rgba(255,255,255,.28); }
-.final .btn-ghost:hover{ background:#0B4A2F; }
+/* botón secundario del CTA final: mismo translúcido de antes (deja ver el degradé), sin grano: el blur del fondo borra el grano fino y conserva el degradé (Matias 00:03) */
+.final .btn-ghost{ background:rgba(4,40,24,.30); box-shadow:inset 0 0 0 1px rgba(255,255,255,.32); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
+.final .btn-ghost:hover{ background:rgba(4,40,24,.42); }
 @media (max-width:480px){ .header .logo{ width:auto; font-size:18.6px; } }
 @media (max-width:400px){ .header .logo{ width:auto; font-size:17.4px; } }
 @media (max-width:374px){ .header .logo{ width:auto; font-size:16.2px; } }
@@ -1189,9 +1189,9 @@ html{ scroll-padding-top:84px; }
           </div>
         </div>
         <div class="blist">
-          <div class="bitem"><h3>We don’t buy or make up reviews.</h3><p>Every review comes from someone who ate at your place. Bad ones stay on Google: we don’t delete or hide them.</p></div>
-          <div class="bitem"><h3>We don’t promise the top spot.</h3><p>No one can. We show you where you stand and work on what we can move: reviews, replies and a complete profile.</p></div>
+          <div class="bitem"><h3>You talk to us.</h3><p>No tickets, no call center: you message us on WhatsApp and Mati or Tomás writes back.</p></div>
           <div class="bitem"><h3>We do the work.</h3><p>We reply to reviews, update your profile and set up the QR codes. What matters reaches you on WhatsApp.</p></div>
+          <div class="bitem"><h3>You see the progress.</h3><p>Every month: how many reviews you gained and where your customers come from.</p></div>
         </div>
       </div>
       <div class="press">
@@ -1236,7 +1236,8 @@ html{ scroll-padding-top:84px; }
       <h2 class="h2">Questions</h2>
       <div>
         <details open><summary>What happens with a bad review?</summary><p>It stays on Google. We don’t delete or hide it. We let you know on WhatsApp and reply to it properly.</p></details>
-        <details><summary>Will you get me to #1 on Google Maps?</summary><p>No. No one can promise a ranking. The audit shows where you stand today in four directions.</p></details>
+        <details><summary>Do you buy reviews?</summary><p>No. Every review comes from someone who ate at your place. Bad ones stay on Google: we don’t delete or hide them.</p></details>
+        <details><summary>Can you promise me the top spot?</summary><p>No. No one can. We show you where you stand today in four directions and work on what we can move.</p></details>
         <details><summary>Do I need an account for the audit?</summary><p>No. Find your restaurant, leave your email and we send you the audit.</p></details>
         <details><summary>What do I need to do?</summary><p>Almost nothing. Send us your menu on WhatsApp and answer when we ask you something. We handle the rest.</p></details>
         <details><summary>Does it work anywhere?</summary><p>Yes, anywhere in the world. In Buenos Aires City, we bring you the QR codes in person. Anywhere else, we send you the file to print.</p></details>

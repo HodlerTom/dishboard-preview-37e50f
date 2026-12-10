@@ -951,9 +951,9 @@ html{ scroll-padding-top:84px; }
 .header .wrap > a:first-child{ display:flex; align-items:center; }
 .logo img{ display:block; height:.855em; width:auto; flex:none; }
 .logo span{ display:block; transform:translateY(-.02em); }
-/* botón secundario del CTA final: verde sólido, sin grano a través (Matias 23:34) */
-.final .btn-ghost{ background:#0F5C38; box-shadow:inset 0 0 0 1px rgba(255,255,255,.28); }
-.final .btn-ghost:hover{ background:#0B4A2F; }
+/* botón secundario del CTA final: mismo translúcido de antes (deja ver el degradé), sin grano: el blur del fondo borra el grano fino y conserva el degradé (Matias 00:03) */
+.final .btn-ghost{ background:rgba(4,40,24,.30); box-shadow:inset 0 0 0 1px rgba(255,255,255,.32); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
+.final .btn-ghost:hover{ background:rgba(4,40,24,.42); }
 @media (max-width:480px){ .header .logo{ width:auto; font-size:18.6px; } }
 @media (max-width:400px){ .header .logo{ width:auto; font-size:17.4px; } }
 @media (max-width:374px){ .header .logo{ width:auto; font-size:16.2px; } }
@@ -1187,9 +1187,9 @@ html{ scroll-padding-top:84px; }
           </div>
         </div>
         <div class="blist">
-          <div class="bitem"><h3>No compramos ni inventamos reseñas.</h3><p>Cada reseña es de alguien que comió en tu local. Las malas siguen en Google: no las borramos ni las ocultamos.</p></div>
-          <div class="bitem"><h3>No prometemos el primer puesto.</h3><p>Nadie puede. Te mostramos dónde estás y trabajamos lo que sí se puede: reseñas, respuestas y una ficha completa.</p></div>
+          <div class="bitem"><h3>Hablás con nosotros.</h3><p>Nada de tickets ni call center: nos escribís por WhatsApp y te contesta Mati o Tomás.</p></div>
           <div class="bitem"><h3>Lo hacemos nosotros.</h3><p>Respondemos las reseñas, actualizamos tu ficha y ponemos los QRs. Lo importante te llega por WhatsApp.</p></div>
+          <div class="bitem"><h3>Ves cada avance.</h3><p>Cada mes, cuántas reseñas sumaste y de dónde vienen tus clientes.</p></div>
         </div>
       </div>
       <div class="press">
@@ -1234,7 +1234,8 @@ html{ scroll-padding-top:84px; }
       <h2 class="h2">Preguntas</h2>
       <div>
         <details open><summary>Qué pasa con una reseña mala?</summary><p>Sigue en Google. No la borramos ni la ocultamos. Te avisamos por WhatsApp y la respondemos bien.</p></details>
-        <details><summary>Me dejan primeros en Google Maps?</summary><p>No. Nadie puede prometer el puesto. El Diagnóstico te muestra dónde estás hoy en cuatro direcciones.</p></details>
+        <details><summary>Compran reseñas?</summary><p>No. Cada reseña es de alguien que comió en tu local. Las malas siguen en Google: no las borramos ni las ocultamos.</p></details>
+        <details><summary>Me prometen el primer puesto?</summary><p>No. Nadie puede. Te mostramos dónde estás hoy en cuatro direcciones y trabajamos lo que sí se puede.</p></details>
         <details><summary>Necesito una cuenta para el Diagnóstico?</summary><p>No. Buscás tu local, dejás tu email y te mandamos el Diagnóstico.</p></details>
         <details><summary>Qué tengo que hacer yo?</summary><p>Casi nada. Nos pasás la carta por WhatsApp y nos contestás cuando te preguntamos algo. Del resto nos ocupamos nosotros.</p></details>
         <details><summary>Funciona en cualquier lugar?</summary><p>Sí, en cualquier lugar del mundo. En CABA te llevamos los QRs en persona. En el resto del mundo te pasamos el archivo para imprimir.</p></details>
