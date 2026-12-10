@@ -404,3 +404,4 @@ a.eyebrow:hover{ color:var(--ink); }
 .tones-c p:not(.rv-st){ margin-top:8px; font-size:15.5px; line-height:1.55; color:rgba(255,255,255,.8); }
 .tones .fine{ margin-top:28px; font-size:14px; }
 @media (min-width:768px){ .tones-c{ grid-template-columns:repeat(3,1fr); gap:16px; margin-top:44px; } }
+@media (min-width:1100px){ .gx-cards.c2{ grid-template-columns:repeat(2,1fr); } .gx-cards.c2 a{ min-height:0; } }
