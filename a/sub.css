@@ -326,7 +326,7 @@ a.eyebrow:hover{ color:var(--ink); }
 .about-ph .h1{ max-width:13em; }
 .ab-top{ display:grid; gap:16px; }
 .ab-ph{ margin:0; border-radius:var(--r-xl); overflow:hidden; box-shadow:0 0 0 1px var(--line); background:#E9E4DA; }
-.ab-ph img{ display:block; width:100%; height:100%; object-fit:cover; object-position:50% 30%; aspect-ratio:960/411; }
+.ab-ph img{ display:block; width:100%; height:100%; object-fit:cover; object-position:50% 40%; aspect-ratio:4/3; }
 .ab-facts{ border-radius:var(--r-xl); background:#fff; box-shadow:0 0 0 1px var(--line); padding:26px 24px 12px; }
 .ab-facts .k, .stmt .k{ display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:var(--g-700); }
 .ab-facts .k::before, .stmt .k::before{ content:""; width:7px; height:7px; border-radius:50%; background:var(--mint-edge); }
