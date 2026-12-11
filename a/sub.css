@@ -405,3 +405,68 @@ a.eyebrow:hover{ color:var(--ink); }
 .tones .fine{ margin-top:28px; font-size:14px; }
 @media (min-width:768px){ .tones-c{ grid-template-columns:repeat(3,1fr); gap:16px; margin-top:44px; } }
 @media (min-width:1100px){ .gx-cards.c2{ grid-template-columns:repeat(2,1fr); } .gx-cards.c2 a{ min-height:0; } }
+/* ================= pulido v9 · UI/UX (accesibilidad, toque, foco, medida de línea) ================= */
+/* contraste AA: el gris terciario pasa 4.5:1 sobre blanco, papel y crema */
+:root{ --ink-3:#636965; }
+/* saltar al contenido (visible solo con teclado) */
+.skip{ position:fixed; left:12px; top:-60px; z-index:100; padding:12px 16px; border-radius:12px; background:var(--ink); color:#fff; font-size:14px; font-weight:600; transition:top .15s; }
+.skip:focus, .skip:focus-visible{ top:12px; outline:2px solid var(--g-700); outline-offset:2px; }
+main:focus{ outline:none; }
+/* ubicación (breadcrumb) en las guías: mismo tono que el eyebrow */
+.crumbs ol{ list-style:none; display:flex; flex-wrap:wrap; align-items:center; gap:2px 0; font-size:13px; font-weight:500; letter-spacing:-0.005em; color:var(--ink-2); }
+.crumbs li{ display:inline-flex; align-items:center; }
+.crumbs li + li::before{ content:"›"; margin:0 8px; color:var(--ink-3); }
+.crumbs a{ display:inline-flex; align-items:center; min-height:32px; color:var(--ink-2); text-decoration:none; }
+.crumbs li:first-child a::before{ content:""; width:7px; height:7px; margin-right:8px; border-radius:50%; background:var(--mint-edge); }
+.crumbs a:hover{ color:var(--ink); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
+.ph .crumbs + .h1{ margin-top:12px; }
+/* foco visible: respeta el radio de cada componente y se ve sobre verde */
+.gx-cards a:focus-visible, .tile:focus-visible{ border-radius:24px; }
+.more a:focus-visible, .gx-start a:focus-visible, .prose .tbl:focus-visible{ border-radius:20px; }
+.gx-find a:focus-visible{ border-radius:12px; outline-offset:4px; }
+.btn:focus-visible{ border-radius:var(--r-btn, 13px); outline-offset:3px; }
+.btn-sm:focus-visible{ border-radius:12px; }
+.gpanel :focus-visible, .cta-card :focus-visible, .tones :focus-visible, .fg :focus-visible{ outline-color:#fff; }
+.faql summary:focus-visible, .prose .faq summary:focus-visible{ border-radius:8px; outline-offset:4px; }
+/* estados activos de tarjetas y links grandes */
+.more a:active, .gx-cards a:active, .gx-start a:active, .press-list a:active{ transform:scale(.99); }
+.more a, .gx-cards a, .gx-start a{ transition:box-shadow .15s, transform .15s; }
+.gx-find a:active .t, .kit a:active, .f-cols a:active{ color:var(--g-800, #0F6B3D); }
+/* footer: página actual */
+.f-cols a[aria-current="page"]{ color:var(--g-700); font-weight:600; }
+.f-lang a[aria-current="page"]{ color:var(--ink); font-weight:600; }
+/* tamaños de toque ≥44px en pantallas táctiles (en desktop queda igual que la home) */
+@media (pointer:coarse){
+  .btn-sm{ height:44px; }
+  .login{ height:44px; }
+  .f-cols a{ display:flex; align-items:center; min-height:44px; padding:0; }
+  .f-lang{ display:flex; gap:4px; }
+  .f-lang a{ display:inline-flex; align-items:center; min-height:44px; padding:0 8px; }
+  .tile .tl, .gx-cards .go{ min-height:44px; align-items:center; }
+  .crumbs a{ min-height:44px; }
+  .kit a{ min-height:44px; align-items:center; }
+  .header .wrap > a:first-child{ display:inline-flex; align-items:center; min-height:44px; }
+  a.big{ display:inline-flex; align-items:center; min-height:44px; }
+}
+/* tablas que scrollean en mobile: sombra que avisa que hay más a la derecha */
+@media (max-width:640px){
+  .prose .tbl{ background:
+    linear-gradient(90deg,#fff 30%,rgba(255,255,255,0)) left/40px 100% no-repeat local,
+    linear-gradient(270deg,#fff 30%,rgba(255,255,255,0)) right/40px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%,rgba(31,36,34,.14),transparent) left/12px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%,rgba(31,36,34,.14),transparent) right/12px 100% no-repeat scroll, #fff; }
+  .prose th{ background:transparent; }
+}
+/* medida de línea legible (~65-75 caracteres) en artículos y legales */
+@media (min-width:1024px){ .art .prose > p, .art .prose > ul:not(.links), .art .prose > ol, .art .prose > h2, .art .prose > h3, .art .prose > blockquote, .art .prose > dl, .art .prose > .note, .art .prose > .faq{ max-width:36em; } }
+.prose .faq .fa{ max-width:38em; }
+/* títulos largos de artículo en mobile: menos líneas, misma escala */
+@media (max-width:767px){ .ph .h1{ font-size:40px; line-height:1.02; } .art-h .h1{ font-size:38px; line-height:1.04; } }
+/* guías: “Por dónde empezar” corto en mobile, con botón para ver todo */
+.gx-find.is-short a:nth-child(n+7){ display:none; }
+.gx-more{ margin-top:12px; width:100%; }
+.gx-more[hidden]{ display:none; }
+/* precios: “Qué incluye” como h2 (orden de títulos), mismo estilo que el h3 de la home */
+.incl h2{ font-size:28px; line-height:1.05; font-weight:600; letter-spacing:-0.035em; color:var(--ink); }
+/* movimiento reducido */
+@media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } .more a, .gx-cards a, .gx-start a, .skip, .btn{ transition:none; } .more a:active, .gx-cards a:active, .btn:active{ transform:none; } }

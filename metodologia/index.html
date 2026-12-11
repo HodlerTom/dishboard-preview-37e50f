@@ -37,9 +37,10 @@
 <link rel="icon" type="image/png" href="../a/favicon.png">
 <link rel="preload" href="../a/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../a/home.css?v=6">
-<link rel="stylesheet" href="../a/sub.css?v=8">
+<link rel="stylesheet" href="../a/sub.css?v=9">
 </head>
-<body><header class="header">
+<body><a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="header">
   <div class="wrap">
     <a href="../" aria-label="Dishboard, ir al inicio"><span class="logo"><img src="../a/logoI-1F2422.svg" alt="" width="34" height="26"><span>dishboard</span></span></a>
     <nav class="nav" aria-label="Principal"><a href="../#producto">Producto</a><a href="../#como-funciona">Cómo funciona</a><a href="../#precio">Precio</a><a href="../#preguntas">Preguntas</a></nav>
@@ -49,7 +50,7 @@
     </div>
   </div>
 </header>
-<main>
+<main id="contenido" tabindex="-1">
 <section class="ph"><div class="wrap">
 <p class="eyebrow">Recursos</p>
 <h1 class="h1">Metodología de Dishboard: cómo contamos escaneos, reseñas y resultados</h1>
@@ -58,7 +59,7 @@
 <div class="sheet"><div class="wrap">
 <div class="art">
 <article class="prose"><h2 id="resumen">Resumen de métricas</h2>
-<div class="tbl"><table><tr><th>Métrica</th><th>De dónde sale</th><th>Qué significa</th><th>Qué no significa</th></tr>
+<div class="tbl" tabindex="0" role="region" aria-label="Tabla: Resumen de métricas"><table><tr><th>Métrica</th><th>De dónde sale</th><th>Qué significa</th><th>Qué no significa</th></tr>
 <tr><td>Aperturas desde la mesa</td><td>Dishboard</td><td>Veces que se abrió el pedido de opinión de un local</td><td>Personas únicas</td></tr>
 <tr><td>Reseñas en Google</td><td>Perfil de Negocio de Google</td><td>Reseñas visibles en la ficha</td><td>Que cada una venga de un QR</td></tr>
 <tr><td>Nota</td><td>Google</td><td>Promedio visible de la ficha</td><td>Un resultado causado solo por Dishboard</td></tr>
@@ -84,7 +85,7 @@
 <p>Cubiertos, ventas y reservas no salen de Dishboard. Cuando un local los comparte, decimos que son del local y de qué período.</p>
 <h2 id="caso">El caso que usamos de referencia</h2>
 <p>Publicamos el caso de <a href="../casos/mit-google-maps/">MIT Cariló</a>, una parrilla de la costa atlántica, con qué se midió, de dónde sale cada dato y en qué período.</p>
-<div class="tbl"><table><tr><th>Métrica</th><th>Valor</th><th>Fuente</th><th>Período</th></tr>
+<div class="tbl" tabindex="0" role="region" aria-label="Tabla: El caso que usamos de referencia"><table><tr><th>Métrica</th><th>Valor</th><th>Fuente</th><th>Período</th></tr>
 <tr><td>Reseñas totales</td><td>15 → 101</td><td>Perfil de Negocio de Google</td><td>Toda la implementación</td></tr>
 <tr><td>Aperturas desde la mesa</td><td>143</td><td>Dishboard</td><td>1 al 28 de febrero de 2026</td></tr>
 <tr><td>Reseñas publicadas</td><td>43</td><td>Google</td><td>Febrero de 2026</td></tr>
@@ -119,7 +120,7 @@
     <div class="f-cols">
       <div><h2 class="fh">Dishboard</h2><p style="color:var(--ink-2);max-width:22em">Fundado por Matías y Tomás Goya, de Centenario, Neuquén.</p><a href="mailto:info@mydishboard.com" style="margin-top:8px">info@mydishboard.com</a></div>
       <div><h2 class="fh">Producto</h2><a href="../diagnostico-maps/">Diagnóstico Maps</a><a href="../gestion-resenas-restaurantes/">Gestión de reseñas</a><a href="../qr-resenas-google-restaurantes/">QR de reseñas</a><a href="../responder-resenas-google-restaurantes/">Responder reseñas</a><a href="../precios/">Precios</a></div>
-      <div><h2 class="fh">Recursos</h2><a href="../guias/">Guías</a><a href="../guias/reglas-google-resenas-restaurantes/">Reglas de Google</a><a href="../metodologia/">Metodología</a><a href="../prensa/">Prensa</a></div>
+      <div><h2 class="fh">Recursos</h2><a href="../guias/">Guías</a><a href="../guias/reglas-google-resenas-restaurantes/">Reglas de Google</a><a aria-current="page" href="../metodologia/">Metodología</a><a href="../prensa/">Prensa</a></div>
       <div><h2 class="fh">Empresa</h2><a href="../sobre-dishboard/">Sobre Dishboard</a><a href="../contacto/">Contacto</a><a href="../terms/">Términos</a><a href="../privacy/">Privacidad</a></div>
     </div>
     <div class="f-bottom"><span>© 2026 Dishboard</span><nav class="f-lang" aria-label="Idioma"><a href="./" hreflang="es" aria-current="page">Español</a><a href="../en/metodologia/" hreflang="en" lang="en">English</a></nav></div>

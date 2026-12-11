@@ -19,9 +19,10 @@
 <link rel="icon" type="image/png" href="../../a/favicon.png">
 <link rel="preload" href="../../a/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../a/home.css?v=6">
-<link rel="stylesheet" href="../../a/sub.css?v=8">
+<link rel="stylesheet" href="../../a/sub.css?v=9">
 </head>
-<body><header class="header">
+<body><a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="header">
   <div class="wrap">
     <a href="../../" aria-label="Dishboard, ir al inicio"><span class="logo"><img src="../../a/logoI-1F2422.svg" alt="" width="34" height="26"><span>dishboard</span></span></a>
     <nav class="nav" aria-label="Principal"><a href="../../#producto">Producto</a><a href="../../#como-funciona">Cómo funciona</a><a href="../../#precio">Precio</a><a href="../../#preguntas">Preguntas</a></nav>
@@ -31,9 +32,9 @@
     </div>
   </div>
 </header>
-<main>
+<main id="contenido" tabindex="-1">
 <section class="ph art-h"><div class="wrap">
-<a class="eyebrow" href="../../guias/">Guías para restaurantes</a>
+<nav class="crumbs" aria-label="Ubicación"><ol><li><a href="../../">Inicio</a></li><li><a href="../../guias/">Guías para restaurantes</a></li></ol></nav>
 <h1 class="h1">Tarjetas NFC para reseñas de Google: cómo funcionan</h1>
 <p class="lead">Una tarjeta NFC guarda el link de reseñas de tu local: el cliente acerca el celular y se abre el formulario de Google. Solo la leen teléfonos con NFC activado, así que siempre va con un QR al lado. Las reglas de Google son las de cualquier pedido de reseñas.</p>
 <div class="byline"><span class="av" aria-hidden="true">MG</span><div>Por  <a href="https://www.mydishboard.com/autores/matias-goya">Matías Goya</a>, cofundador de Dishboard<br>Actualizado el  6 de diciembre de 2026 ·  5 min de lectura</div></div>
@@ -44,7 +45,7 @@
 <h2 id="que-es">Qué es una tarjeta NFC para reseñas</h2>
 <p>NFC es la tecnología que usa el celular para pagar sin contacto. La tarjeta, que también puede ser un disco o un sticker, tiene un chip con un link grabado. Cuando un celular compatible se acerca, muestra el link y lo abre.</p><p>La tarjeta no la hace Google. Lo que se graba es el link de reseñas de tu ficha, el mismo que usás en el QR. Cómo conseguirlo está en  <a href="../../guias/link-resenas-google-restaurante/">cómo sacar el link de reseñas de Google</a>.</p>
 <h2 id="nfc-o-qr">NFC o QR</h2>
-<div class="tbl"><table><tr><th>Qué cambia</th><th>NFC</th><th>QR</th></tr><tr><th>Cómo se usa</th><td>Se acerca el celular a la tarjeta</td><td>Se apunta la cámara al código</td></tr><tr><th>Qué necesita el teléfono</th><td>NFC, y activado</td><td>Una cámara que lea el código</td></tr><tr><th>Cuándo no funciona</th><td>Teléfonos sin NFC o con NFC apagado; en iPhone, también con la cámara en uso o en modo avión</td><td>Código impreso muy chico, gastado o tapado</td></tr></table></div><p>Por eso la tarjeta tiene que llevar también el QR impreso. Quien no tiene NFC, o no sabe si lo tiene, escanea el código. Para el QR, mirá  <a href="../../qr-resenas-google-restaurantes/">QR para reseñas de Google en restaurantes</a>.</p>
+<div class="tbl" tabindex="0" role="region" aria-label="Tabla: NFC o QR"><table><tr><th>Qué cambia</th><th>NFC</th><th>QR</th></tr><tr><th>Cómo se usa</th><td>Se acerca el celular a la tarjeta</td><td>Se apunta la cámara al código</td></tr><tr><th>Qué necesita el teléfono</th><td>NFC, y activado</td><td>Una cámara que lea el código</td></tr><tr><th>Cuándo no funciona</th><td>Teléfonos sin NFC o con NFC apagado; en iPhone, también con la cámara en uso o en modo avión</td><td>Código impreso muy chico, gastado o tapado</td></tr></table></div><p>Por eso la tarjeta tiene que llevar también el QR impreso. Quien no tiene NFC, o no sabe si lo tiene, escanea el código. Para el QR, mirá  <a href="../../qr-resenas-google-restaurantes/">QR para reseñas de Google en restaurantes</a>.</p>
 <h2 id="celulares">Qué celulares la leen</h2>
 <ul><li><strong>Android:</strong> el teléfono tiene que tener NFC y tenerlo activado. Es la misma condición que pide la  <a href="https://support.google.com/android/answer/12760786?hl=es-419" target="_blank" rel="noopener">ayuda de Android</a> para pagar sin contacto.</li><li><strong>iPhone:</strong> según la  <a href="https://developer.apple.com/documentation/corenfc/adding-support-for-background-tag-reading" target="_blank" rel="noopener">documentación de Apple</a>, la lectura sin abrir una app funciona desde el iPhone XS. El celular muestra una notificación y el link se abre al tocarla. Lee solo con el teléfono en uso, y no lee si nunca se desbloqueó desde que se prendió, si están en uso la cámara o Apple Pay Wallet o si está en modo avión.</li></ul>
 <h2 id="configurar">Cómo configurarla</h2>

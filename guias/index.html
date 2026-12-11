@@ -37,9 +37,10 @@
 <link rel="icon" type="image/png" href="../a/favicon.png">
 <link rel="preload" href="../a/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../a/home.css?v=6">
-<link rel="stylesheet" href="../a/sub.css?v=8">
+<link rel="stylesheet" href="../a/sub.css?v=9">
 </head>
-<body><header class="header">
+<body><a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="header">
   <div class="wrap">
     <a href="../" aria-label="Dishboard, ir al inicio"><span class="logo"><img src="../a/logoI-1F2422.svg" alt="" width="34" height="26"><span>dishboard</span></span></a>
     <nav class="nav" aria-label="Principal"><a href="../#producto">Producto</a><a href="../#como-funciona">Cómo funciona</a><a href="../#precio">Precio</a><a href="../#preguntas">Preguntas</a></nav>
@@ -49,7 +50,7 @@
     </div>
   </div>
 </header>
-<main>
+<main id="contenido" tabindex="-1">
 <section class="ph"><div class="wrap">
 <p class="eyebrow">Guías</p>
 <h1 class="h1">Guías de Google Maps, reseñas y reputación para restaurantes</h1>
@@ -79,12 +80,18 @@
     <div class="f-cols">
       <div><h2 class="fh">Dishboard</h2><p style="color:var(--ink-2);max-width:22em">Fundado por Matías y Tomás Goya, de Centenario, Neuquén.</p><a href="mailto:info@mydishboard.com" style="margin-top:8px">info@mydishboard.com</a></div>
       <div><h2 class="fh">Producto</h2><a href="../diagnostico-maps/">Diagnóstico Maps</a><a href="../gestion-resenas-restaurantes/">Gestión de reseñas</a><a href="../qr-resenas-google-restaurantes/">QR de reseñas</a><a href="../responder-resenas-google-restaurantes/">Responder reseñas</a><a href="../precios/">Precios</a></div>
-      <div><h2 class="fh">Recursos</h2><a href="../guias/">Guías</a><a href="../guias/reglas-google-resenas-restaurantes/">Reglas de Google</a><a href="../metodologia/">Metodología</a><a href="../prensa/">Prensa</a></div>
+      <div><h2 class="fh">Recursos</h2><a aria-current="page" href="../guias/">Guías</a><a href="../guias/reglas-google-resenas-restaurantes/">Reglas de Google</a><a href="../metodologia/">Metodología</a><a href="../prensa/">Prensa</a></div>
       <div><h2 class="fh">Empresa</h2><a href="../sobre-dishboard/">Sobre Dishboard</a><a href="../contacto/">Contacto</a><a href="../terms/">Términos</a><a href="../privacy/">Privacidad</a></div>
     </div>
     <div class="f-bottom"><span>© 2026 Dishboard</span><nav class="f-lang" aria-label="Idioma"><a href="./" hreflang="es" aria-current="page">Español</a><a href="../en/guias/" hreflang="en" lang="en">English</a></nav></div>
   </div>
 </footer>
 <script>(function(){ document.querySelectorAll('.f-lang a[hreflang]').forEach(function(a){ a.addEventListener('click',function(){ try{ localStorage.setItem('db-lang',a.getAttribute('hreflang')); }catch(e){} }); }); })();</script>
+<script>(function(){var g=document.querySelector('.gx-find');if(!g)return;var as=g.querySelectorAll('a');var N=6;if(as.length<=N+2)return;
+var es=document.documentElement.lang.indexOf('es')===0;var b=document.createElement('button');b.type='button';b.className='btn btn-white line gx-more';
+b.textContent=es?('Ver los '+as.length+' problemas'):('See all '+as.length);b.setAttribute('aria-expanded','false');g.id=g.id||'gx-find';b.setAttribute('aria-controls',g.id);
+var mq=window.matchMedia('(max-width:767px)');function set(open){g.classList.toggle('is-short',!open&&mq.matches);b.hidden=open||!mq.matches;b.setAttribute('aria-expanded',String(open));}
+var open=false;b.addEventListener('click',function(){open=true;set(true);as[N]&&as[N].focus();});g.parentNode.insertBefore(b,g.nextSibling);set(false);
+(mq.addEventListener?mq.addEventListener('change',function(){set(open)}):mq.addListener(function(){set(open)}));})();</script>
 </body>
 </html>

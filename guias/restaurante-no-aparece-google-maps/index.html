@@ -19,9 +19,10 @@
 <link rel="icon" type="image/png" href="../../a/favicon.png">
 <link rel="preload" href="../../a/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../a/home.css?v=6">
-<link rel="stylesheet" href="../../a/sub.css?v=8">
+<link rel="stylesheet" href="../../a/sub.css?v=9">
 </head>
-<body><header class="header">
+<body><a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="header">
   <div class="wrap">
     <a href="../../" aria-label="Dishboard, ir al inicio"><span class="logo"><img src="../../a/logoI-1F2422.svg" alt="" width="34" height="26"><span>dishboard</span></span></a>
     <nav class="nav" aria-label="Principal"><a href="../../#producto">Producto</a><a href="../../#como-funciona">Cómo funciona</a><a href="../../#precio">Precio</a><a href="../../#preguntas">Preguntas</a></nav>
@@ -31,9 +32,9 @@
     </div>
   </div>
 </header>
-<main>
+<main id="contenido" tabindex="-1">
 <section class="ph art-h"><div class="wrap">
-<a class="eyebrow" href="../../guias/">Guías para restaurantes</a>
+<nav class="crumbs" aria-label="Ubicación"><ol><li><a href="../../">Inicio</a></li><li><a href="../../guias/">Guías para restaurantes</a></li></ol></nav>
 <h1 class="h1">Mi restaurante no aparece en Google Maps: qué hacer</h1>
 <p class="lead">Buscá el nombre y la ciudad del local en Google Maps. Si no aparece ni así, revisá el estado de la ficha: sin verificar, suspendida o duplicada. Si aparece por nombre pero no cuando buscan restaurantes en tu zona, es un tema de posición.</p>
 <div class="byline"><span class="av" aria-hidden="true">MG</span><div>Por  <a href="https://www.mydishboard.com/autores/matias-goya">Matías Goya</a>, cofundador de Dishboard<br>Actualizado el  6 de diciembre de 2026 ·  6 min de lectura</div></div>
@@ -44,7 +45,7 @@
 <h2 id="prueba">La primera prueba</h2>
 <ol class="ord"><li>En Google Maps, buscá el nombre y la ciudad del local.</li><li>Con la Cuenta de Google que administra la ficha, buscá  <strong>mi negocio</strong> en Google o tocá  <strong>Empresa</strong> en la app de Maps. Ahí ves si falta verificar, y los avisos de suspensión llegan a esa cuenta (<a href="https://support.google.com/business/answer/145585?hl=es-419" target="_blank" rel="noopener">ayuda de Google</a>).</li><li>Anotá qué ves y buscá tu caso en la tabla de abajo.</li></ol>
 <h2 id="casos">Qué ves y qué significa</h2>
-<div class="tbl"><table><tr><th>Qué ves</th><th>Qué pasa</th><th>Dónde seguir</th></tr><tr><th>No aparece ni buscando el nombre y en tu perfil está el botón Verificar</th><td>La ficha no está verificada</td><td><a href="#sin-verificar">Sin verificar</a></td></tr><tr><th>Te llegó un aviso de suspensión o inhabilitación</th><td>No se muestra hasta que se resuelva</td><td><a href="#suspendida">Suspendida</a></td></tr><tr><th>Aparece por nombre, pero no al buscar restaurantes en la zona</th><td>Está publicada; es posición</td><td><a href="#busquedas">Búsquedas de la zona</a></td></tr><tr><th>Dice cerrado, cerrado temporalmente o cerrado permanentemente</th><td>Horario o estado de la ficha</td><td><a href="#cerrado">Cerrado</a></td></tr><tr><th>Hay dos fichas del mismo local</th><td>Google no muestra los duplicados</td><td><a href="#duplicada">Duplicada</a></td></tr><tr><th>No hay ninguna ficha</th><td>Hay que crearla o reclamarla</td><td><a href="../../guias/agregar-restaurante-google-maps/">Agregar el restaurante</a></td></tr></table></div>
+<div class="tbl" tabindex="0" role="region" aria-label="Tabla: Qué ves y qué significa"><table><tr><th>Qué ves</th><th>Qué pasa</th><th>Dónde seguir</th></tr><tr><th>No aparece ni buscando el nombre y en tu perfil está el botón Verificar</th><td>La ficha no está verificada</td><td><a href="#sin-verificar">Sin verificar</a></td></tr><tr><th>Te llegó un aviso de suspensión o inhabilitación</th><td>No se muestra hasta que se resuelva</td><td><a href="#suspendida">Suspendida</a></td></tr><tr><th>Aparece por nombre, pero no al buscar restaurantes en la zona</th><td>Está publicada; es posición</td><td><a href="#busquedas">Búsquedas de la zona</a></td></tr><tr><th>Dice cerrado, cerrado temporalmente o cerrado permanentemente</th><td>Horario o estado de la ficha</td><td><a href="#cerrado">Cerrado</a></td></tr><tr><th>Hay dos fichas del mismo local</th><td>Google no muestra los duplicados</td><td><a href="#duplicada">Duplicada</a></td></tr><tr><th>No hay ninguna ficha</th><td>Hay que crearla o reclamarla</td><td><a href="../../guias/agregar-restaurante-google-maps/">Agregar el restaurante</a></td></tr></table></div>
 <h2 id="sin-verificar">Sin verificar o con la verificación pendiente</h2>
 <p>Según la <a href="https://support.google.com/business/answer/145585?hl=es-419" target="_blank" rel="noopener">ayuda de Google</a>, solo las empresas verificadas muestran su información en Maps y en la Búsqueda.</p><ul><li><strong>Pendiente:</strong> después de completar los pasos, la revisión puede tardar hasta 5 días hábiles y, pocas veces, más (<a href="https://support.google.com/business/answer/7107242?hl=es-419" target="_blank" rel="noopener">ayuda de verificación</a>).</li><li><strong>Vuelve el botón Verificar:</strong> Google no pudo verificar la ficha por completo. Intentá de nuevo o probá otro método si te ofrece más de uno.</li><li><strong>Ficha nueva:</strong> la clasificación de una empresa nueva puede tardar hasta un mes en aparecer en los resultados, y cada cambio que hacés, hasta 3 días.</li></ul><p>Los métodos y qué mostrar en el video están en  <a href="../../guias/verificar-ficha-google-restaurante/">cómo verificar la ficha de tu restaurante</a>.</p>
 <h2 id="suspendida">Suspendida o inhabilitada</h2>
